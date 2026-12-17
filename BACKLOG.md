@@ -7,9 +7,9 @@
 
 ---
 
-## Evaluate memo extraction independently
+## Preserve context across clauses and evaluate on new memos
 
-The [local reviewer](research/memo-v1/README.md) agrees with structured checks on templated probes. Its performance on independently phrased claims is unknown. Freeze a held-out set of Russian memos grouped by experiment family before tuning. Annotate the quote, metric, unit, polarity, population, evidence and expected status. Report missed claims, false alarms, justified abstentions and unsafe launch endorsements separately. Keep the same evidence packets for future extractor comparisons.
+[Memo Benchmark v1](research/memo-benchmark-v1/README.md) exposed a discarded launch recommendation treated as live (m21.2) and a secondary p-value attributed to the primary metric (m22.1). Keep the published pilot for regression. Add a development set for reported speech, corrections, cross-line metric references and conditional launches. Record scope or ask for clarification before scoring a number. Check a new, independently annotated family split for false alerts, missed errors, abstention and spurious endorsements. Keep the v1 evidence and scores unchanged.
 
 ---
 
