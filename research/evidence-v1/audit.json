@@ -1,0 +1,36 @@
+{
+  "cases": 660,
+  "required_periods": 2,
+  "effects_by_metric": {
+    "revenue": {
+      "supported": 610
+    },
+    "ctr": {
+      "insufficient_evidence": 47,
+      "supported": 3
+    }
+  },
+  "counts": {
+    "effect": {
+      "supported": 613,
+      "insufficient_evidence": 47
+    },
+    "significance": {
+      "contradicted": 194,
+      "supported": 466
+    },
+    "guardrails": {
+      "supported": 538,
+      "contradicted": 63,
+      "insufficient_evidence": 59
+    },
+    "sustained": {
+      "contradicted": 140,
+      "insufficient_evidence": 520
+    },
+    "rollout": {
+      "contradicted": 299,
+      "insufficient_evidence": 361
+    }
+  }
+}

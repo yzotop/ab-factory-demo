@@ -1,0 +1,11 @@
+{
+  "variant": "test",
+  "metric": "revenue",
+  "claims": [
+    {"id": "lift", "kind": "effect", "unit": "relative_pct", "value": 4.71},
+    {"id": "reported", "kind": "significance", "basis": "reported", "value": true},
+    {"id": "safety", "kind": "guardrails", "value": true},
+    {"id": "persistence", "kind": "sustained", "value": true},
+    {"id": "launch", "kind": "rollout", "value": true}
+  ]
+}

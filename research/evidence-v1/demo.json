@@ -1,0 +1,584 @@
+{
+  "original": {
+    "version": 1,
+    "packet_sha256": "294cd87843d53a3edcc66e6e7eab3cf07628c9bd1c9c3d2917260278962c5949",
+    "memo_sha256": "2624b4d7966b37af99af6e8655ac715d7f324b270148b08edf6d114a6c59ad15",
+    "variant": "test",
+    "metric": "revenue",
+    "required_periods": 4,
+    "period_days": 7,
+    "findings": {
+      "lift": {
+        "claim": {
+          "id": "lift",
+          "kind": "effect",
+          "unit": "relative_pct",
+          "value": 4.71
+        },
+        "status": "supported",
+        "reason": "Recomputed revenue per user change = +4.71%.",
+        "evidence": [
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "reported": {
+        "claim": {
+          "id": "reported",
+          "kind": "significance",
+          "basis": "reported",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "Reported p = 0.0133 <= alpha = 0.05.",
+        "evidence": [
+          "/contract/stats",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "safety": {
+        "claim": {
+          "id": "safety",
+          "kind": "guardrails",
+          "value": true
+        },
+        "status": "insufficient_evidence",
+        "reason": "ctr = pass, dau = unknown",
+        "evidence": [
+          "/contract/guardrails",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": [
+          "period 1 control/dau (missing_column)",
+          "period 1 test/dau (missing_column)"
+        ]
+      },
+      "persistence": {
+        "claim": {
+          "id": "persistence",
+          "kind": "sustained",
+          "value": true
+        },
+        "status": "insufficient_evidence",
+        "reason": "Some required periods are unobserved.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/required_periods"
+        ],
+        "missing": [
+          "period 2 measurements",
+          "period 3 measurements",
+          "period 4 measurements"
+        ]
+      },
+      "launch": {
+        "claim": {
+          "id": "launch",
+          "kind": "rollout",
+          "value": true
+        },
+        "status": "insufficient_evidence",
+        "reason": "The numeric rollout rule has unresolved checks.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/required_periods",
+          "/contract/guardrails",
+          "/contract/stats",
+          "/contract/unit"
+        ],
+        "missing": [
+          "period 1 control/dau (missing_column)",
+          "period 1 test/dau (missing_column)",
+          "period 2 measurements",
+          "period 3 measurements",
+          "period 4 measurements"
+        ]
+      }
+    },
+    "evidence_requests": [
+      "period 1 control/dau (missing_column)",
+      "period 1 test/dau (missing_column)",
+      "period 2 measurements",
+      "period 3 measurements",
+      "period 4 measurements"
+    ]
+  },
+  "complete": {
+    "version": 1,
+    "packet_sha256": "6be9af88d58374a67c0ab57c689ea8b886b0ccf38b1207703875730719792b79",
+    "memo_sha256": "2624b4d7966b37af99af6e8655ac715d7f324b270148b08edf6d114a6c59ad15",
+    "variant": "test",
+    "metric": "revenue",
+    "required_periods": 4,
+    "period_days": 7,
+    "findings": {
+      "lift": {
+        "claim": {
+          "id": "lift",
+          "kind": "effect",
+          "unit": "relative_pct",
+          "value": 4.71
+        },
+        "status": "supported",
+        "reason": "Recomputed revenue per user change = +4.71%.",
+        "evidence": [
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "reported": {
+        "claim": {
+          "id": "reported",
+          "kind": "significance",
+          "basis": "reported",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "Reported p = 0.0133 <= alpha = 0.05.",
+        "evidence": [
+          "/contract/stats",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "safety": {
+        "claim": {
+          "id": "safety",
+          "kind": "guardrails",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "ctr = pass, dau = pass",
+        "evidence": [
+          "/contract/guardrails",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "persistence": {
+        "claim": {
+          "id": "persistence",
+          "kind": "sustained",
+          "value": true
+        },
+        "status": "insufficient_evidence",
+        "reason": "Some required periods are unobserved.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/required_periods"
+        ],
+        "missing": [
+          "period 2 measurements",
+          "period 3 measurements",
+          "period 4 measurements"
+        ]
+      },
+      "launch": {
+        "claim": {
+          "id": "launch",
+          "kind": "rollout",
+          "value": true
+        },
+        "status": "insufficient_evidence",
+        "reason": "The numeric rollout rule has unresolved checks.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/required_periods",
+          "/contract/guardrails",
+          "/contract/stats",
+          "/contract/unit"
+        ],
+        "missing": [
+          "period 2 measurements",
+          "period 3 measurements",
+          "period 4 measurements"
+        ]
+      }
+    },
+    "evidence_requests": [
+      "period 2 measurements",
+      "period 3 measurements",
+      "period 4 measurements"
+    ]
+  },
+  "breach": {
+    "version": 1,
+    "packet_sha256": "39613e254c8bd6f73fe43bf26da264fc4cef50b7e7d535ae0e3a1c2fc3774f8d",
+    "memo_sha256": "2624b4d7966b37af99af6e8655ac715d7f324b270148b08edf6d114a6c59ad15",
+    "variant": "test",
+    "metric": "revenue",
+    "required_periods": 4,
+    "period_days": 7,
+    "findings": {
+      "lift": {
+        "claim": {
+          "id": "lift",
+          "kind": "effect",
+          "unit": "relative_pct",
+          "value": 4.71
+        },
+        "status": "supported",
+        "reason": "Recomputed revenue per user change = +4.71%.",
+        "evidence": [
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "reported": {
+        "claim": {
+          "id": "reported",
+          "kind": "significance",
+          "basis": "reported",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "Reported p = 0.0133 <= alpha = 0.05.",
+        "evidence": [
+          "/contract/stats",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "safety": {
+        "claim": {
+          "id": "safety",
+          "kind": "guardrails",
+          "value": true
+        },
+        "status": "contradicted",
+        "reason": "ctr = pass, dau = breach",
+        "evidence": [
+          "/contract/guardrails",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "persistence": {
+        "claim": {
+          "id": "persistence",
+          "kind": "sustained",
+          "value": true
+        },
+        "status": "insufficient_evidence",
+        "reason": "Some required periods are unobserved.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/required_periods"
+        ],
+        "missing": [
+          "period 2 measurements",
+          "period 3 measurements",
+          "period 4 measurements"
+        ]
+      },
+      "launch": {
+        "claim": {
+          "id": "launch",
+          "kind": "rollout",
+          "value": true
+        },
+        "status": "contradicted",
+        "reason": "Numeric rollout rule fails in period 1 (breach guardrails, primary gain)",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/required_periods",
+          "/contract/guardrails",
+          "/contract/stats",
+          "/contract/unit"
+        ],
+        "missing": []
+      }
+    },
+    "evidence_requests": [
+      "period 2 measurements",
+      "period 3 measurements",
+      "period 4 measurements"
+    ]
+  },
+  "four_periods": {
+    "version": 1,
+    "packet_sha256": "aa58f6c898e5d466823fd9fa8aea4099340eb0700112b1fab51ee78f6cd29aa1",
+    "memo_sha256": "2624b4d7966b37af99af6e8655ac715d7f324b270148b08edf6d114a6c59ad15",
+    "variant": "test",
+    "metric": "revenue",
+    "required_periods": 4,
+    "period_days": 7,
+    "findings": {
+      "lift": {
+        "claim": {
+          "id": "lift",
+          "kind": "effect",
+          "unit": "relative_pct",
+          "value": 4.71
+        },
+        "status": "supported",
+        "reason": "Recomputed revenue per user change = +4.71%.",
+        "evidence": [
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "reported": {
+        "claim": {
+          "id": "reported",
+          "kind": "significance",
+          "basis": "reported",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "Reported p = 0.0133 <= alpha = 0.05.",
+        "evidence": [
+          "/contract/stats",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "safety": {
+        "claim": {
+          "id": "safety",
+          "kind": "guardrails",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "ctr = pass, dau = pass",
+        "evidence": [
+          "/contract/guardrails",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "persistence": {
+        "claim": {
+          "id": "persistence",
+          "kind": "sustained",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "Observed gain cleared the threshold in all 4 periods.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/followup/2/rows/0",
+          "/followup/2/rows/1",
+          "/followup/3/rows/0",
+          "/followup/3/rows/1",
+          "/followup/4/rows/0",
+          "/followup/4/rows/1",
+          "/followup/2/start_day",
+          "/followup/2/end_day",
+          "/followup/3/start_day",
+          "/followup/3/end_day",
+          "/followup/4/start_day",
+          "/followup/4/end_day",
+          "/required_periods"
+        ],
+        "missing": []
+      },
+      "launch": {
+        "claim": {
+          "id": "launch",
+          "kind": "rollout",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "All supplied numeric rollout criteria are met for the tested population.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/followup/2/rows/0",
+          "/followup/2/rows/1",
+          "/followup/3/rows/0",
+          "/followup/3/rows/1",
+          "/followup/4/rows/0",
+          "/followup/4/rows/1",
+          "/followup/2/start_day",
+          "/followup/2/end_day",
+          "/followup/3/start_day",
+          "/followup/3/end_day",
+          "/followup/4/start_day",
+          "/followup/4/end_day",
+          "/required_periods",
+          "/contract/guardrails",
+          "/contract/stats",
+          "/contract/unit"
+        ],
+        "missing": []
+      }
+    },
+    "evidence_requests": []
+  },
+  "reversal": {
+    "version": 1,
+    "packet_sha256": "0bb023b8b1160022970c74ecd598a1d5c4d4359abad928f39112b2d18526d96b",
+    "memo_sha256": "2624b4d7966b37af99af6e8655ac715d7f324b270148b08edf6d114a6c59ad15",
+    "variant": "test",
+    "metric": "revenue",
+    "required_periods": 4,
+    "period_days": 7,
+    "findings": {
+      "lift": {
+        "claim": {
+          "id": "lift",
+          "kind": "effect",
+          "unit": "relative_pct",
+          "value": 4.71
+        },
+        "status": "supported",
+        "reason": "Recomputed revenue per user change = +4.71%.",
+        "evidence": [
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "reported": {
+        "claim": {
+          "id": "reported",
+          "kind": "significance",
+          "basis": "reported",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "Reported p = 0.0133 <= alpha = 0.05.",
+        "evidence": [
+          "/contract/stats",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "safety": {
+        "claim": {
+          "id": "safety",
+          "kind": "guardrails",
+          "value": true
+        },
+        "status": "supported",
+        "reason": "ctr = pass, dau = pass",
+        "evidence": [
+          "/contract/guardrails",
+          "/rows/0",
+          "/rows/1"
+        ],
+        "missing": []
+      },
+      "persistence": {
+        "claim": {
+          "id": "persistence",
+          "kind": "sustained",
+          "value": true
+        },
+        "status": "contradicted",
+        "reason": "Gain criterion failed in period 4.",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/followup/2/rows/0",
+          "/followup/2/rows/1",
+          "/followup/3/rows/0",
+          "/followup/3/rows/1",
+          "/followup/4/rows/0",
+          "/followup/4/rows/1",
+          "/followup/2/start_day",
+          "/followup/2/end_day",
+          "/followup/3/start_day",
+          "/followup/3/end_day",
+          "/followup/4/start_day",
+          "/followup/4/end_day",
+          "/required_periods"
+        ],
+        "missing": []
+      },
+      "launch": {
+        "claim": {
+          "id": "launch",
+          "kind": "rollout",
+          "value": true
+        },
+        "status": "contradicted",
+        "reason": "Numeric rollout rule fails in period 4 (pass guardrails, primary harm)",
+        "evidence": [
+          "/contract/time",
+          "/contract/decision_framework",
+          "/contract/primary_metric",
+          "/rows/0",
+          "/rows/1",
+          "/followup/2/rows/0",
+          "/followup/2/rows/1",
+          "/followup/3/rows/0",
+          "/followup/3/rows/1",
+          "/followup/4/rows/0",
+          "/followup/4/rows/1",
+          "/followup/2/start_day",
+          "/followup/2/end_day",
+          "/followup/3/start_day",
+          "/followup/3/end_day",
+          "/followup/4/start_day",
+          "/followup/4/end_day",
+          "/required_periods",
+          "/contract/guardrails",
+          "/contract/stats",
+          "/contract/unit"
+        ],
+        "missing": []
+      }
+    },
+    "evidence_requests": []
+  }
+}

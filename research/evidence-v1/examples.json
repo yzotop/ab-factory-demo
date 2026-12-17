@@ -1,0 +1,513 @@
+{
+  "original": {
+    "contract": {
+      "unit": "user",
+      "variants": [
+        "control",
+        "test"
+      ],
+      "time": {
+        "start_date": "2025-11-04",
+        "end_date": "2025-11-11",
+        "horizon_days": 7
+      },
+      "primary_metric": {
+        "name": "revenue",
+        "direction": "up",
+        "mde_relative": 0.01
+      },
+      "guardrails": [
+        {
+          "name": "ctr",
+          "direction": "up",
+          "max_drop_relative": 0.03
+        },
+        {
+          "name": "dau",
+          "direction": "neutral",
+          "max_drop_relative": 0.02
+        }
+      ],
+      "stats": {
+        "method": "delta",
+        "alpha": 0.05,
+        "power_target": 0.8
+      },
+      "decision_framework": {
+        "rule": "ship_if_primary_sig_and_guardrails_ok",
+        "practical_threshold_relative": 0.005
+      }
+    },
+    "rows": [
+      {
+        "segment": "all",
+        "variant": "control",
+        "n_users": "337795",
+        "revenue": "3876103.33",
+        "cpm": "141.22",
+        "fillrate": "0.632",
+        "ctr": "0.0448",
+        "shows": "27447269",
+        "revenue_effect_relative": "",
+        "revenue_p_value": "",
+        "ctr_effect_relative": "",
+        "ctr_p_value": ""
+      },
+      {
+        "segment": "all",
+        "variant": "test",
+        "n_users": "338856",
+        "revenue": "4071415.9",
+        "cpm": "148.0",
+        "fillrate": "0.63",
+        "ctr": "0.0457",
+        "shows": "27510215",
+        "revenue_effect_relative": "0.0471",
+        "revenue_p_value": "0.0133",
+        "ctr_effect_relative": "0.0193",
+        "ctr_p_value": "0.0182"
+      }
+    ],
+    "required_periods": 4
+  },
+  "complete": {
+    "contract": {
+      "decision_framework": {
+        "practical_threshold_relative": 0.005,
+        "rule": "ship_if_primary_sig_and_guardrails_ok"
+      },
+      "guardrails": [
+        {
+          "direction": "up",
+          "max_drop_relative": 0.03,
+          "name": "ctr"
+        },
+        {
+          "direction": "neutral",
+          "max_drop_relative": 0.02,
+          "name": "dau"
+        }
+      ],
+      "primary_metric": {
+        "direction": "up",
+        "mde_relative": 0.01,
+        "name": "revenue"
+      },
+      "stats": {
+        "alpha": 0.05,
+        "method": "delta",
+        "power_target": 0.8
+      },
+      "time": {
+        "end_date": "2025-11-11",
+        "horizon_days": 7,
+        "start_date": "2025-11-04"
+      },
+      "unit": "user",
+      "variants": [
+        "control",
+        "test"
+      ]
+    },
+    "rows": [
+      {
+        "cpm": "141.22",
+        "ctr": "0.0448",
+        "ctr_effect_relative": "",
+        "ctr_p_value": "",
+        "dau": "100000",
+        "fillrate": "0.632",
+        "n_users": "337795",
+        "revenue": "3876103.33",
+        "revenue_effect_relative": "",
+        "revenue_p_value": "",
+        "segment": "all",
+        "shows": "27447269",
+        "variant": "control"
+      },
+      {
+        "cpm": "148.0",
+        "ctr": "0.0457",
+        "ctr_effect_relative": "0.0193",
+        "ctr_p_value": "0.0182",
+        "dau": "99000",
+        "fillrate": "0.63",
+        "n_users": "338856",
+        "revenue": "4071415.9",
+        "revenue_effect_relative": "0.0471",
+        "revenue_p_value": "0.0133",
+        "segment": "all",
+        "shows": "27510215",
+        "variant": "test"
+      }
+    ],
+    "required_periods": 4
+  },
+  "breach": {
+    "contract": {
+      "decision_framework": {
+        "practical_threshold_relative": 0.005,
+        "rule": "ship_if_primary_sig_and_guardrails_ok"
+      },
+      "guardrails": [
+        {
+          "direction": "up",
+          "max_drop_relative": 0.03,
+          "name": "ctr"
+        },
+        {
+          "direction": "neutral",
+          "max_drop_relative": 0.02,
+          "name": "dau"
+        }
+      ],
+      "primary_metric": {
+        "direction": "up",
+        "mde_relative": 0.01,
+        "name": "revenue"
+      },
+      "stats": {
+        "alpha": 0.05,
+        "method": "delta",
+        "power_target": 0.8
+      },
+      "time": {
+        "end_date": "2025-11-11",
+        "horizon_days": 7,
+        "start_date": "2025-11-04"
+      },
+      "unit": "user",
+      "variants": [
+        "control",
+        "test"
+      ]
+    },
+    "rows": [
+      {
+        "cpm": "141.22",
+        "ctr": "0.0448",
+        "ctr_effect_relative": "",
+        "ctr_p_value": "",
+        "dau": "100000",
+        "fillrate": "0.632",
+        "n_users": "337795",
+        "revenue": "3876103.33",
+        "revenue_effect_relative": "",
+        "revenue_p_value": "",
+        "segment": "all",
+        "shows": "27447269",
+        "variant": "control"
+      },
+      {
+        "cpm": "148.0",
+        "ctr": "0.0457",
+        "ctr_effect_relative": "0.0193",
+        "ctr_p_value": "0.0182",
+        "dau": "97000",
+        "fillrate": "0.63",
+        "n_users": "338856",
+        "revenue": "4071415.9",
+        "revenue_effect_relative": "0.0471",
+        "revenue_p_value": "0.0133",
+        "segment": "all",
+        "shows": "27510215",
+        "variant": "test"
+      }
+    ],
+    "required_periods": 4
+  },
+  "four_periods": {
+    "contract": {
+      "decision_framework": {
+        "practical_threshold_relative": 0.005,
+        "rule": "ship_if_primary_sig_and_guardrails_ok"
+      },
+      "guardrails": [
+        {
+          "direction": "up",
+          "max_drop_relative": 0.03,
+          "name": "ctr"
+        },
+        {
+          "direction": "neutral",
+          "max_drop_relative": 0.02,
+          "name": "dau"
+        }
+      ],
+      "primary_metric": {
+        "direction": "up",
+        "mde_relative": 0.01,
+        "name": "revenue"
+      },
+      "stats": {
+        "alpha": 0.05,
+        "method": "delta",
+        "power_target": 0.8
+      },
+      "time": {
+        "end_date": "2025-11-11",
+        "horizon_days": 7,
+        "start_date": "2025-11-04"
+      },
+      "unit": "user",
+      "variants": [
+        "control",
+        "test"
+      ]
+    },
+    "rows": [
+      {
+        "cpm": "141.22",
+        "ctr": "0.0448",
+        "ctr_effect_relative": "",
+        "ctr_p_value": "",
+        "dau": "100000",
+        "fillrate": "0.632",
+        "n_users": "337795",
+        "revenue": "3876103.33",
+        "revenue_effect_relative": "",
+        "revenue_p_value": "",
+        "segment": "all",
+        "shows": "27447269",
+        "variant": "control"
+      },
+      {
+        "cpm": "148.0",
+        "ctr": "0.0457",
+        "ctr_effect_relative": "0.0193",
+        "ctr_p_value": "0.0182",
+        "dau": "99000",
+        "fillrate": "0.63",
+        "n_users": "338856",
+        "revenue": "4071415.9",
+        "revenue_effect_relative": "0.0471",
+        "revenue_p_value": "0.0133",
+        "segment": "all",
+        "shows": "27510215",
+        "variant": "test"
+      }
+    ],
+    "required_periods": 4,
+    "followup": {
+      "2": {
+        "start_day": 8,
+        "end_day": 14,
+        "rows": [
+          {
+            "variant": "control",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3000000,
+            "ctr": "0.05",
+            "dau": 100000
+          },
+          {
+            "variant": "test",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3090000,
+            "ctr": "0.05",
+            "dau": 99000,
+            "revenue_effect_relative": 0.03,
+            "revenue_p_value": 0.02
+          }
+        ]
+      },
+      "3": {
+        "start_day": 15,
+        "end_day": 21,
+        "rows": [
+          {
+            "variant": "control",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3000000,
+            "ctr": "0.05",
+            "dau": 100000
+          },
+          {
+            "variant": "test",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3060000,
+            "ctr": "0.05",
+            "dau": 99000,
+            "revenue_effect_relative": 0.02,
+            "revenue_p_value": 0.02
+          }
+        ]
+      },
+      "4": {
+        "start_day": 22,
+        "end_day": 28,
+        "rows": [
+          {
+            "variant": "control",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3000000,
+            "ctr": "0.05",
+            "dau": 100000
+          },
+          {
+            "variant": "test",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3030000,
+            "ctr": "0.05",
+            "dau": 99000,
+            "revenue_effect_relative": 0.01,
+            "revenue_p_value": 0.02
+          }
+        ]
+      }
+    }
+  },
+  "reversal": {
+    "contract": {
+      "decision_framework": {
+        "practical_threshold_relative": 0.005,
+        "rule": "ship_if_primary_sig_and_guardrails_ok"
+      },
+      "guardrails": [
+        {
+          "direction": "up",
+          "max_drop_relative": 0.03,
+          "name": "ctr"
+        },
+        {
+          "direction": "neutral",
+          "max_drop_relative": 0.02,
+          "name": "dau"
+        }
+      ],
+      "primary_metric": {
+        "direction": "up",
+        "mde_relative": 0.01,
+        "name": "revenue"
+      },
+      "stats": {
+        "alpha": 0.05,
+        "method": "delta",
+        "power_target": 0.8
+      },
+      "time": {
+        "end_date": "2025-11-11",
+        "horizon_days": 7,
+        "start_date": "2025-11-04"
+      },
+      "unit": "user",
+      "variants": [
+        "control",
+        "test"
+      ]
+    },
+    "rows": [
+      {
+        "cpm": "141.22",
+        "ctr": "0.0448",
+        "ctr_effect_relative": "",
+        "ctr_p_value": "",
+        "dau": "100000",
+        "fillrate": "0.632",
+        "n_users": "337795",
+        "revenue": "3876103.33",
+        "revenue_effect_relative": "",
+        "revenue_p_value": "",
+        "segment": "all",
+        "shows": "27447269",
+        "variant": "control"
+      },
+      {
+        "cpm": "148.0",
+        "ctr": "0.0457",
+        "ctr_effect_relative": "0.0193",
+        "ctr_p_value": "0.0182",
+        "dau": "99000",
+        "fillrate": "0.63",
+        "n_users": "338856",
+        "revenue": "4071415.9",
+        "revenue_effect_relative": "0.0471",
+        "revenue_p_value": "0.0133",
+        "segment": "all",
+        "shows": "27510215",
+        "variant": "test"
+      }
+    ],
+    "required_periods": 4,
+    "followup": {
+      "2": {
+        "start_day": 8,
+        "end_day": 14,
+        "rows": [
+          {
+            "variant": "control",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3000000,
+            "ctr": "0.05",
+            "dau": 100000
+          },
+          {
+            "variant": "test",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3090000,
+            "ctr": "0.05",
+            "dau": 99000,
+            "revenue_effect_relative": 0.03,
+            "revenue_p_value": 0.02
+          }
+        ]
+      },
+      "3": {
+        "start_day": 15,
+        "end_day": 21,
+        "rows": [
+          {
+            "variant": "control",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3000000,
+            "ctr": "0.05",
+            "dau": 100000
+          },
+          {
+            "variant": "test",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3060000,
+            "ctr": "0.05",
+            "dau": 99000,
+            "revenue_effect_relative": 0.02,
+            "revenue_p_value": 0.02
+          }
+        ]
+      },
+      "4": {
+        "start_day": 22,
+        "end_day": 28,
+        "rows": [
+          {
+            "variant": "control",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 3000000,
+            "ctr": "0.05",
+            "dau": 100000
+          },
+          {
+            "variant": "test",
+            "segment": "all",
+            "n_users": 300000,
+            "revenue": 2970000,
+            "ctr": "0.05",
+            "dau": 99000,
+            "revenue_effect_relative": -0.01,
+            "revenue_p_value": 0.02
+          }
+        ]
+      }
+    }
+  }
+}
