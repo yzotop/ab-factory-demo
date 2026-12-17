@@ -29,6 +29,15 @@ An always-`investigate` baseline agrees with 397/660 labels. In 122 cases at lea
 
 [Reproduce the coverage audit](research/coverage-v1/README.md) · [Reviewer design and four-week plan](research/coverage-v1/roadmap.md)
 
+## Which claims can we verify?
+
+[Evidence sufficiency](research/evidence-v1/README.md) checks five structured claims against the original case and four hypothetical variants. Restoring DAU resolves the guardrail claim. To assess persistence, the reviewer also needs observations over the requested horizon.
+
+```sh
+python3 -m evidence demo
+python3 -m evidence verify
+```
+
 ## Can the rule distinguish missing evidence from a measured breach?
 
 [Benchmark Integrity v2](research/integrity-v2/README.md) adds a separate contract check with three guardrail states. In 63 of 122 incomplete cases another guardrail already breaches its limit. The other 59 require more evidence. Try the same experiment with DAU within bounds, missing and below the limit.
