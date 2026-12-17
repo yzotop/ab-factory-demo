@@ -1,9 +1,50 @@
-# AB Factory — корпус ошибок интерпретации A/B-тестов
+# AB Factory · Would you ship this A/B test?
 
-660 синтетических кейсов A/B-экспериментов. В каждый вшита ровно одна ошибка
-интерпретации — подглядывание, перекос сплита, парадокс Симпсона, тяжёлые
-хвосты, боты, дефект логирования. К каждому кейсу приложен вычисленный
-эталонный вердикт.
+[Try a case](https://yzotop.github.io/ab-factory-demo/) · [Browse 660 experiments](https://yzotop.github.io/ab-factory-demo/corpus.html) · [Read the decision rule](41_agents/ab_factory/decision_agent.py) · [На русском](#корпус)
+
+Revenue is up **4.71%** with *p* = 0.0133. The guardrails pass. Would you roll out the new ad rotation?
+
+<details>
+<summary>Compare your answer with the rule and the reference decision</summary>
+
+The rule says **ship**. The reference says **do not ship**. The [test ran for seven days](40_ab_factory/vk-style/cases_mvp_v2/case_025/contract.json). The initial lift could reflect novelty. The team needs a longer observation window to tell whether the gain lasts.
+
+[Inspect the data](40_ab_factory/vk-style/cases_mvp_v2/case_025/data.csv) · [Read the rationale](40_ab_factory/vk-style/cases_mvp_v2/case_025/truth.json)
+
+</details>
+
+## What the rule missed
+
+One deterministic rule matched all 100 introductory cases. On the broader set it matched **281 of 660** reference decisions. The most useful breakdown is what happened when the rule recommended a rollout.
+
+| Reference decision | Of 361 proposed launches |
+| --- | ---: |
+| Ship | 10 |
+| Investigate | 260 |
+| Do not ship | 91 |
+
+All cases are synthetic. The reference labels encode a decision policy. These counts measure agreement with that policy. They tell us neither how an LLM would perform nor what would happen in production.
+
+## Reproduce the result
+
+Run from the repository root with Python 3.10+ and the standard library. No API key is needed.
+
+```bash
+python3 42_workflows/ab_factory/selfcheck.py --auto
+python3 42_workflows/ab_factory/selfcheck.py --root 40_ab_factory/vk-style/cases_mvp_v2
+```
+
+The second run **exits with code 1** because the rule disagrees with 379 labels. Look for `case_025` in the output to find the example above. The [evaluation loop](42_workflows/ab_factory/selfcheck.py) compares each decision with its label. [See the policy thresholds](41_agents/ab_factory/policy.json).
+
+**Using the cases for AI evaluation?** In 129 cases the notes name the mechanism. Remove those hints or report the results separately. The Russian analysis below covers label construction and other limitations.
+
+[More engineering projects by Alex Davydov](https://davydov.my/engineering/)
+
+---
+
+## Корпус
+
+660 синтетических кейсов A/B-экспериментов. В наборе есть контрольные примеры без ловушки и кейсы с одной ошибкой интерпретации. Среди ловушек встречаются подглядывание, перекос сплита, парадокс Симпсона, тяжёлые хвосты, боты и дефекты логирования. У каждого кейса есть эталонный вердикт.
 
 Детерминированное решающее правило (guardrails → значимость → практический
 порог) даёт **100% верных вердиктов** на учебном наборе из 100 кейсов с пятью
@@ -191,7 +232,7 @@ python3 selfcheck.py --auto
 python3 selfcheck.py --root ../../40_ab_factory/vk-style/cases_mvp_v2
 ```
 
-Пересобрать корпуса с нуля (детерминированно, `seed=42`):
+Чтобы пересобрать корпуса с `seed=42`, вернитесь в корень репозитория.
 
 ```bash
 ./43_generation/ab_factory/run.sh --n 660 --out 40_ab_factory/vk-style/cases_mvp_v2
@@ -201,10 +242,7 @@ python3 selfcheck.py --root ../../40_ab_factory/vk-style/cases_mvp_v2
 ./43_generation/ab_factory/run.sh --profile auto
 ```
 
-Прогоны языковых моделей живут в отдельном репозитории
-[ab-decisions-bench](https://github.com/yzotop/ab-decisions-bench): он читает
-этот корпус как вход, а `truth.json` и `policy.json` использует только для
-подсчёта очков после получения ответа — в промпт они не попадают.
+Прогоны языковых моделей проводились отдельно. При оценке `truth.json` и `policy.json` использовались только для подсчёта очков после получения ответа. Команды выше проверяют детерминированное правило и работают без API.
 
 ## Ограничения
 
@@ -214,7 +252,7 @@ python3 selfcheck.py --root ../../40_ab_factory/vk-style/cases_mvp_v2
 - **Эталон вычислен по политике, а не по исходу.** Он объективен и
   воспроизводим, но зависит от порогов и приоритетов в `policy.json`. Другая
   политика дала бы другой эталон на части кейсов.
-- **Механизм на кейс — один.** Реальные эксперименты часто несут несколько
+- **В одном кейсе не больше одной ловушки.** Реальные эксперименты часто несут несколько
   одновременно; здесь это намеренно разделено ради чистоты измерения.
 - **`p_value` заданы, а не пересчитаны.** Значимость лежит в `data.csv` как
   вход. Корпус проверяет интерпретацию, а не арифметику статистических тестов.
