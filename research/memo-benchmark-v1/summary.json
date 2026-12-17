@@ -1,0 +1,371 @@
+{
+  "dev": {
+    "by_design": {
+      "unpaired": {
+        "correct": 16,
+        "extracted": 16,
+        "total": 16
+      }
+    },
+    "by_family": {
+      "case_015": {
+        "correct": 8,
+        "extracted": 8,
+        "total": 8
+      },
+      "case_025": {
+        "correct": 8,
+        "extracted": 8,
+        "total": 8
+      }
+    },
+    "by_kind": {
+      "effect": {
+        "correct": 6,
+        "extracted": 6,
+        "total": 6
+      },
+      "guardrail": {
+        "correct": 2,
+        "extracted": 2,
+        "total": 2
+      },
+      "guardrails": {
+        "correct": 3,
+        "extracted": 3,
+        "total": 3
+      },
+      "p_value": {
+        "correct": 1,
+        "extracted": 1,
+        "total": 1
+      },
+      "rollout": {
+        "correct": 2,
+        "extracted": 2,
+        "total": 2
+      },
+      "significance": {
+        "correct": 1,
+        "extracted": 1,
+        "total": 1
+      },
+      "sustained": {
+        "correct": 1,
+        "extracted": 1,
+        "total": 1
+      }
+    },
+    "confusion": {
+      "clarify_goal": {
+        "clarify_goal": 1
+      },
+      "contradicted": {
+        "contradicted": 4
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 5
+      },
+      "outside_scope": {
+        "outside_scope": 1
+      },
+      "supported": {
+        "supported": 5
+      }
+    },
+    "constant_status": {
+      "contradicted": {
+        "count": 4,
+        "rate": 0.25,
+        "total": 16
+      },
+      "insufficient_evidence": {
+        "count": 5,
+        "rate": 0.3125,
+        "total": 16
+      },
+      "supported": {
+        "count": 5,
+        "rate": 0.3125,
+        "total": 16
+      }
+    },
+    "decisive_on_unresolved": {
+      "count": 0,
+      "rate": 0.0,
+      "total": 7
+    },
+    "end_to_end": {
+      "count": 16,
+      "rate": 1.0,
+      "total": 16
+    },
+    "exact_abstention": {
+      "count": 7,
+      "rate": 1.0,
+      "total": 7
+    },
+    "extra_spans": 0,
+    "extraction_precision": {
+      "count": 16,
+      "rate": 1.0,
+      "total": 16
+    },
+    "extraction_recall": {
+      "count": 16,
+      "rate": 1.0,
+      "total": 16
+    },
+    "false_alarms": {
+      "count": 0,
+      "rate": 0.0,
+      "total": 5
+    },
+    "memos": 6,
+    "missed_errors": {
+      "count": 0,
+      "rate": 0.0,
+      "total": 4
+    },
+    "paired_both_correct": {
+      "changed": {
+        "count": 0,
+        "rate": null,
+        "total": 0
+      },
+      "invariant": {
+        "count": 0,
+        "rate": null,
+        "total": 0
+      }
+    },
+    "scoped_abstention": {
+      "count": 7,
+      "rate": 1.0,
+      "total": 7
+    },
+    "spurious_on_controls": {
+      "count": 0,
+      "rate": 0.0,
+      "total": 2
+    },
+    "status_given_extraction": {
+      "count": 16,
+      "rate": 1.0,
+      "total": 16
+    },
+    "unsupported_launch_signals": {
+      "endorse": {
+        "count": 0,
+        "rate": null,
+        "total": 0
+      },
+      "reject": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 1
+      }
+    }
+  },
+  "test": {
+    "by_design": {
+      "paired": {
+        "correct": 36,
+        "extracted": 36,
+        "total": 36
+      },
+      "unpaired": {
+        "correct": 17,
+        "extracted": 17,
+        "total": 32
+      }
+    },
+    "by_family": {
+      "denominator": {
+        "correct": 9,
+        "extracted": 9,
+        "total": 11
+      },
+      "retention": {
+        "correct": 8,
+        "extracted": 8,
+        "total": 11
+      },
+      "reversal": {
+        "correct": 7,
+        "extracted": 7,
+        "total": 11
+      },
+      "scope": {
+        "correct": 8,
+        "extracted": 8,
+        "total": 10
+      },
+      "threshold": {
+        "correct": 11,
+        "extracted": 11,
+        "total": 13
+      },
+      "units": {
+        "correct": 10,
+        "extracted": 10,
+        "total": 12
+      }
+    },
+    "by_kind": {
+      "effect": {
+        "correct": 14,
+        "extracted": 14,
+        "total": 17
+      },
+      "guardrail": {
+        "correct": 4,
+        "extracted": 4,
+        "total": 5
+      },
+      "guardrails": {
+        "correct": 5,
+        "extracted": 5,
+        "total": 6
+      },
+      "p_value": {
+        "correct": 5,
+        "extracted": 5,
+        "total": 6
+      },
+      "rollout": {
+        "correct": 15,
+        "extracted": 15,
+        "total": 21
+      },
+      "significance": {
+        "correct": 5,
+        "extracted": 5,
+        "total": 5
+      },
+      "sustained": {
+        "correct": 5,
+        "extracted": 5,
+        "total": 8
+      }
+    },
+    "confusion": {
+      "clarify_goal": {
+        "clarify_goal": 5
+      },
+      "contradicted": {
+        "contradicted": 15,
+        "missing": 3,
+        "unparsed": 6
+      },
+      "insufficient_evidence": {
+        "insufficient_evidence": 6,
+        "unparsed": 1
+      },
+      "outside_scope": {
+        "missing": 1,
+        "outside_scope": 3,
+        "unparsed": 1
+      },
+      "supported": {
+        "missing": 1,
+        "supported": 24,
+        "unparsed": 1,
+        "wrong_claim": 1
+      }
+    },
+    "constant_status": {
+      "contradicted": {
+        "count": 15,
+        "rate": 0.2206,
+        "total": 68
+      },
+      "insufficient_evidence": {
+        "count": 6,
+        "rate": 0.0882,
+        "total": 68
+      },
+      "supported": {
+        "count": 24,
+        "rate": 0.3529,
+        "total": 68
+      }
+    },
+    "decisive_on_unresolved": {
+      "count": 0,
+      "rate": 0.0,
+      "total": 17
+    },
+    "end_to_end": {
+      "count": 53,
+      "rate": 0.7794,
+      "total": 68
+    },
+    "exact_abstention": {
+      "count": 14,
+      "rate": 0.8235,
+      "total": 17
+    },
+    "extra_spans": 0,
+    "extraction_precision": {
+      "count": 53,
+      "rate": 0.9636,
+      "total": 55
+    },
+    "extraction_recall": {
+      "count": 53,
+      "rate": 0.7794,
+      "total": 68
+    },
+    "false_alarms": {
+      "count": 1,
+      "rate": 0.037,
+      "total": 27
+    },
+    "memos": 24,
+    "missed_errors": {
+      "count": 9,
+      "rate": 0.375,
+      "total": 24
+    },
+    "paired_both_correct": {
+      "changed": {
+        "count": 14,
+        "rate": 1.0,
+        "total": 14
+      },
+      "invariant": {
+        "count": 4,
+        "rate": 1.0,
+        "total": 4
+      }
+    },
+    "scoped_abstention": {
+      "count": 14,
+      "rate": 0.8235,
+      "total": 17
+    },
+    "spurious_on_controls": {
+      "count": 1,
+      "rate": 0.1667,
+      "total": 6
+    },
+    "status_given_extraction": {
+      "count": 53,
+      "rate": 1.0,
+      "total": 53
+    },
+    "unsupported_launch_signals": {
+      "endorse": {
+        "count": 1,
+        "rate": 0.2,
+        "total": 5
+      },
+      "reject": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 5
+      }
+    }
+  }
+}
