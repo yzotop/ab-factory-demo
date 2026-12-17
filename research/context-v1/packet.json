@@ -1,0 +1,87 @@
+{
+  "contract": {
+    "unit": "user",
+    "variants": [
+      "control",
+      "test"
+    ],
+    "time": {
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-08",
+      "horizon_days": 7
+    },
+    "primary_metric": {
+      "name": "revenue",
+      "direction": "up"
+    },
+    "guardrails": [
+      {
+        "name": "ctr",
+        "direction": "up",
+        "max_drop_relative": 0.02
+      },
+      {
+        "name": "dau",
+        "direction": "up",
+        "max_drop_relative": 0.02
+      }
+    ],
+    "stats": {
+      "method": "delta",
+      "alpha": 0.05
+    },
+    "decision_framework": {
+      "rule": "ship_if_primary_sig_and_guardrails_ok",
+      "practical_threshold_relative": 0.01
+    }
+  },
+  "rows": [
+    {
+      "segment": "all",
+      "variant": "control",
+      "n_users": 20000,
+      "revenue": 200000,
+      "ctr": 0.05,
+      "dau": 8000
+    },
+    {
+      "segment": "all",
+      "variant": "test",
+      "n_users": 20000,
+      "revenue": 208000,
+      "ctr": 0.051,
+      "dau": 7950,
+      "revenue_effect_relative": 0.04,
+      "revenue_p_value": 0.012,
+      "ctr_p_value": 0.11
+    }
+  ],
+  "required_periods": 2,
+  "followup": {
+    "2": {
+      "start_day": 8,
+      "end_day": 14,
+      "rows": [
+        {
+          "segment": "all",
+          "variant": "control",
+          "n_users": 20000,
+          "revenue": 200000,
+          "ctr": 0.05,
+          "dau": 8000
+        },
+        {
+          "segment": "all",
+          "variant": "test",
+          "n_users": 20000,
+          "revenue": 208000,
+          "ctr": 0.051,
+          "dau": 7950,
+          "revenue_effect_relative": 0.04,
+          "revenue_p_value": 0.012,
+          "ctr_p_value": 0.11
+        }
+      ]
+    }
+  }
+}
