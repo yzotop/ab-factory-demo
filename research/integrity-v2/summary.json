@@ -1,0 +1,92 @@
+{
+  "historical": {
+    "cases_auto": {
+      "cases": 100,
+      "gates": {
+        "breach": 20,
+        "pass": 50,
+        "unknown": 30
+      },
+      "metrics": {
+        "breach": 20,
+        "pass": 95,
+        "unknown": 50
+      },
+      "screens": {
+        "block": 20,
+        "hold": 80
+      }
+    },
+    "cases_mvp_v2": {
+      "cases": 660,
+      "gates": {
+        "breach": 63,
+        "pass": 538,
+        "unknown": 59
+      },
+      "metrics": {
+        "breach": 63,
+        "pass": 621,
+        "unknown": 131
+      },
+      "screens": {
+        "block": 63,
+        "eligible": 302,
+        "hold": 295
+      }
+    },
+    "cases_trainer": {
+      "cases": 40,
+      "gates": {
+        "unknown": 40
+      },
+      "metrics": {
+        "pass": 40,
+        "unknown": 40
+      },
+      "screens": {
+        "hold": 40
+      }
+    }
+  },
+  "interventions": {
+    "comparisons": 262,
+    "gate_transitions": {
+      "breached/breach/breach": 63,
+      "breached/pass/breach": 68,
+      "masked/breach/breach": 63,
+      "masked/pass/unknown": 68
+    },
+    "groups": 131,
+    "groups_by_metric": {
+      "dau": 90,
+      "ltv": 9,
+      "retention": 32
+    },
+    "groups_by_split": {
+      "development": 82,
+      "holdout": 49
+    },
+    "legacy_decision_by_screen": {
+      "do_not_ship/block": 257,
+      "ship/eligible": 59,
+      "ship/hold": 68
+    },
+    "manifest_sha256": "4d71baf254d1571d877dda7602a6e9ae239ed72f452bc16ae34eaa87e4512a13",
+    "matched_target_transitions": 262,
+    "packet_screens": {
+      "block": 257,
+      "eligible": 59,
+      "hold": 68
+    },
+    "packet_set_sha256": "3babaff473414f5c809cb95d433764cf66e8d44cfe653939e850568f9bfdfa39",
+    "packets": 384,
+    "parents": 122
+  },
+  "previous_decision_by_gate_on_incomplete": {
+    "do_not_ship/breach": 63,
+    "ship/unknown": 59
+  },
+  "source": "9bc061a1c676453ef7c5d83d404ac42d0b6161da",
+  "version": 2
+}

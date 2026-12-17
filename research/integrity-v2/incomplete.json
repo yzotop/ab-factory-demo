@@ -1,0 +1,743 @@
+{
+  "case_003": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_015": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_017": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_025": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_027": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_033": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_035": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_048": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_049": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_051": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_067": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_069": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_073": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_078": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_082": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_089": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_091": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_096": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_100": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_104": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_110": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_111": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_112": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_118": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_137": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_154": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_159": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_170": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_171": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_181": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_189": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_192": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_197": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_199": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_207": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_210": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_217": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_227": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_233": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_235": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_245": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_246": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_256": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_257": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_261": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_262": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_272": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_274": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_275": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_278": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_299": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_307": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_317": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_318": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_322": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_332": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_336": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_340": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_345": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_348": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_352": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_355": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_358": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_362": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_377": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_389": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_390": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_393": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_397": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_401": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_414": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_424": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_428": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_436": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_437": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_438": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_444": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_448": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_450": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_451": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_456": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_462": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_463": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_464": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_472": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_492": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_502": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_506": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_507": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_517": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_520": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_521": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_526": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_529": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_531": {
+    "gate": "breach",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_532": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_534": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_537": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_541": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_550": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_562": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_564": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_586": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_587": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_589": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_595": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_603": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_605": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_610": {
+    "gate": "unknown",
+    "unknown": [
+      "ltv",
+      "retention"
+    ]
+  },
+  "case_611": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_617": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_624": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_627": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_631": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_632": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_638": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_641": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_647": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_648": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_652": {
+    "gate": "unknown",
+    "unknown": [
+      "retention"
+    ]
+  },
+  "case_658": {
+    "gate": "breach",
+    "unknown": [
+      "dau"
+    ]
+  },
+  "case_660": {
+    "gate": "unknown",
+    "unknown": [
+      "dau"
+    ]
+  }
+}
