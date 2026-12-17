@@ -1,99 +1,129 @@
-# AB Factory · Would you ship this A/B test?
+# Experiment Reviewer · AB Factory
 
-[Try a case](https://yzotop.github.io/ab-factory-demo/) · [Browse 660 experiments](https://yzotop.github.io/ab-factory-demo/corpus.html) · [Read the decision rule](41_agents/ab_factory/decision_agent.py) · [На русском](#корпус)
+**Which claims in an A/B test memo can you defend?** Experiment Reviewer checks the wording against the experiment contract and the measurements. AB Factory supplies 660 synthetic experiments for testing rollout rules.
 
-Revenue is up **4.71%** with *p* = 0.0133. The guardrails pass. Would you roll out the new ad rotation?
+[**Try the interactive review →**](https://davydov.my/engineering/experiment-reviewer/) · [Python source](https://github.com/yzotop/ab-factory-demo/tree/69fd876029b1d142186504224b61c499882efd68/reviewer) · [Benchmark](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/README.md) · [На русском](#корпус)
 
-<details>
-<summary>Compare your answer with the rule and the reference decision</summary>
+## A 4.71% lift. Ready to ship?
 
-The rule says **ship**. The reference says **do not ship**. The [test ran for seven days](40_ab_factory/vk-style/cases_mvp_v2/case_025/contract.json). The initial lift could reflect novelty. The team needs a longer observation window to tell whether the gain lasts.
+A product manager wants to roll out a new ad rotation after seven days. The original rollout rule says **ship**. Here's what the reviewer can establish from [case 025](40_ab_factory/vk-style/cases_mvp_v2/case_025).
 
-[Inspect the data](40_ab_factory/vk-style/cases_mvp_v2/case_025/data.csv) · [Read the rationale](40_ab_factory/vk-style/cases_mvp_v2/case_025/truth.json)
+| Claim in the memo | Finding | Evidence |
+| --- | --- | --- |
+| Revenue rose 4.71%. | Clarify the metric | Revenue per user rose 4.71%. Total revenue rose 5.04%. |
+| The result is significant. | Supported | The reported *p* = 0.0133 is below 0.05. The reviewer checks the threshold without recomputing *p*. |
+| All guardrails passed. | Missing data | Click-through rate cleared its limit. Daily active users (DAU) are missing for both groups. |
+| The lift lasted. | Missing data | The exercise asks for four weeks of evidence. The table covers one. |
+| Roll it out to everyone. | Out of scope | The test provides no evidence about other populations. |
 
-</details>
+[Change the evidence](https://davydov.my/engineering/experiment-reviewer/#review) to see what happens if DAU falls 3% against a 2% limit, or if the gain reverses in week four. The four alternatives are hypothetical. The English demo replays recorded checks.
+
+[Contract](40_ab_factory/vk-style/cases_mvp_v2/case_025/contract.json) · [Measurements](40_ab_factory/vk-style/cases_mvp_v2/case_025/data.csv) · [Russian memo](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-v1/meeting.txt) · [Full report](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-v1/example.json)
+
+## Run the reviewer locally
+
+The [parser](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/reviewer/extract.py) extracts claims from short **Russian** memos. The [checker](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/reviewer/report.py) maps them to evidence and drafts a revised note. Unrecognized text stays visible for manual review. Both steps use deterministic Python rules and run offline.
+
+Use Python 3.10+ and Git. The reviewer and its benchmark live in a [separate, pinned revision](https://github.com/yzotop/ab-factory-demo/tree/69fd876029b1d142186504224b61c499882efd68). The commands below create a fresh checkout of that version.
+
+```sh
+git clone --no-checkout https://github.com/yzotop/ab-factory-demo.git experiment-reviewer
+cd experiment-reviewer
+git switch --detach 69fd876029b1d142186504224b61c499882efd68
+python3 -m reviewer demo
+python3 -m memo_benchmark verify
+python3 -m reviewer serve
+```
+
+Open the local editor at `http://127.0.0.1:8765/` and change “Выручка выросла на 4,71%” to “Выручка на пользователя выросла на 4,71%”. Naming the denominator changes the verdict. Stop the server with Ctrl+C. [Local usage and limitations](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-v1/README.md)
+
+## Where the reviewer fails
+
+> Remove the sentence below from the memo.<br>
+> We can launch in the tested group.
+
+The reviewer endorsed the sentence marked for removal. It also missed the author's actual proposal to launch for everyone. [Read the original Russian input](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/inputs.jsonl#L21).
+
+The test split contains 24 synthetic memos across six experiment families. Six additional memos were used for development.
+
+| Test measure | Result |
+| --- | ---: |
+| Correctly extracted claims with the right verdict | **53 / 68** |
+| Incorrect claims the reviewer missed | 9 / 24 |
+| Correct claims flagged as wrong | 1 / 27 |
+| Correct verdicts when the claim was extracted exactly | 53 / 53 |
+
+Each row has its own denominator. The last row excludes extraction failures. These results describe one rule-based reviewer on synthetic inputs. Performance on independently written memos remains unknown.
+
+[Scoring protocol](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/protocol.md) · [All scores](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/summary.json) · [Disagreements](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/errors.jsonl)
 
 ## What the rule missed
 
-One deterministic rule matched all 100 introductory cases. On the broader set it matched **281 of 660** reference decisions. The most useful breakdown is what happened when the rule recommended a rollout.
+The [original rollout rule](41_agents/ab_factory/decision_agent.py) evaluates a whole experiment. It matched 100 of 100 introductory labels and **281 of 660** labels in the larger corpus. Always choosing `investigate` would match 397 of 660. The distribution matters.
 
-| Reference decision | Of 361 proposed launches |
+| Reference decision for the 361 proposed launches | Cases |
 | --- | ---: |
 | Ship | 10 |
 | Investigate | 260 |
 | Do not ship | 91 |
 
-All cases are synthetic. The reference labels encode a decision policy. These counts measure agreement with that policy. They tell us neither how an LLM would perform nor what would happen in production.
+The labels encode decisions assigned to synthetic scenarios. In 122 cases at least one required guardrail is missing, including **all ten** reference launches. Dropping incomplete cases would remove every positive example. In case 025 the reference flags a possible novelty effect, yet its [guardrail flag](40_ab_factory/vk-style/cases_mvp_v2/case_025/truth.json) cannot be verified from the table.
+
+[Coverage audit](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/coverage-v1/README.md) · [Paired guardrail checks](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/integrity-v2/README.md) · [Evidence checks](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/evidence-v1/README.md)
+
+[Browse the corpus](https://yzotop.github.io/ab-factory-demo/corpus.html) · [Try the trainer](https://yzotop.github.io/ab-factory-demo/trainer.html) · [Explore AB Factory](https://yzotop.github.io/ab-factory-demo/) · [More engineering projects](https://davydov.my/engineering/)
 
 ## Reproduce the result
 
-Run from the repository root with Python 3.10+ and the standard library. No API key is needed.
+Run the original rollout rule from the repository root using Python 3.10+.
 
-```bash
+```sh
 python3 42_workflows/ab_factory/selfcheck.py --auto
 python3 42_workflows/ab_factory/selfcheck.py --root 40_ab_factory/vk-style/cases_mvp_v2
 ```
 
-The second run **exits with code 1** because the rule disagrees with 379 labels. Look for `case_025` in the output to find the example above. The [evaluation loop](42_workflows/ab_factory/selfcheck.py) compares each decision with its label. [See the policy thresholds](41_agents/ab_factory/policy.json).
+The second command **exits with code 1** because the rule disagrees with 379 reference labels. The [evaluation loop](42_workflows/ab_factory/selfcheck.py) compares decisions with labels. [Policy thresholds](41_agents/ab_factory/policy.json)
 
-**Using the cases for AI evaluation?** In 129 cases the notes name the mechanism. Remove those hints or report the results separately. The Russian analysis below covers label construction and other limitations.
-
-[More engineering projects by Alex Davydov](https://davydov.my/engineering/)
+**Using the corpus for model evaluation?** Notes name six trap types in 129 cases. Ten more notes say “Clean uplift expected”. Report these hints separately. Some notes also contain evidence that the table omits.
 
 ---
 
 ## Корпус
 
-660 синтетических кейсов A/B-экспериментов. В наборе есть контрольные примеры без ловушки и кейсы с одной ошибкой интерпретации. Среди ловушек встречаются подглядывание, перекос сплита, парадокс Симпсона, тяжёлые хвосты, боты и дефекты логирования. У каждого кейса есть эталонный вердикт.
+[Проверить записку в браузере (EN)](https://davydov.my/engineering/experiment-reviewer/) · [Локальный редактор для русских записок](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-v1/README.md) · [Атлас опубликованных экспериментов](https://davydov.my/ai-first/workshop/projects/ab-atlas/)
 
-Детерминированное решающее правило (guardrails → значимость → практический
-порог) даёт **100% верных вердиктов** на учебном наборе из 100 кейсов с пятью
-механизмами — и **42.6%** на основном корпусе из 660 кейсов с 33 механизмами.
-**20 механизмов из 33 оно не детектирует вообще** — ноль правильных ответов на
-их кейсах.
+**Как знаменатель меняет вывод?** В кейсе 025 фраза «Выручка выросла на 4,71%» требует уточнения. На пользователя выручка выросла на 4,71%, в сумме — на 5,04%. После уточнения знаменателя Reviewer подтверждает первое число. Чтобы проверить рекомендацию о запуске, ещё нужны данные об активных пользователях и длительности эффекта.
 
-Провал не в арифметике. Правило уверенно ловит ловушки, которые сводятся к
-сравнению двух чисел с порогом, и слепо там, где вывод нужно сделать из
-обстоятельств эксперимента: тест остановили на третий день; сплит объявлен
-50/50, а по факту 51.4/48.6; метрика — отношение, а рандомизация по
-пользователю. Это и есть предмет корпуса.
+Для запуска локального редактора используй [команды выше](#run-the-reviewer-locally). Демо на сайте показывает пять сохранённых сценариев. На своём компьютере можно менять текст записки и смотреть, какие утверждения распознал алгоритм.
 
-**И главное: ошибка смещена в одну сторону.** Разложите 660 вердиктов по
-тому, что правило решило:
+### Как работает исходное правило
 
-| Вердикт правила | Всего | Верных | Ошибочных |
-|---|---|---|---|
-| `ship` — катить | 361 | **10** | **351** |
-| `investigate` — разбираться | 161 | 135 | 26 |
-| `do_not_ship` — не катить | 138 | **136** | **2** |
+В основном наборе AB Factory 660 синтетических экспериментов из 33 семейств. Среди них есть контрольные примеры и ловушки интерпретации, включая перекос распределения трафика, подглядывание, парадокс Симпсона и дефекты логирования.
 
-Правило разрешило выкатку 361 раз и было право десять раз — причём эти
-десять и есть все кейсы корпуса, где ловушки нет вообще. Когда правило
-отказывает, оно почти всегда право: 136 из 138.
+Исходное правило принимает решение по эксперименту целиком. На учебном наборе оно совпало с эталоном в 100 случаях из 100. На основном — в **281 из 660 (42,6%)**. В 20 из 33 семейств совпадений нет. Эталон задаёт автор сценария. Иногда одной таблицы недостаточно, чтобы обосновать его выбор.
 
-То есть это не «правило ошибается в 57% случаев» — это **правило почти
-никогда не отказывает там, где нужно**, и весь риск собран в самом дорогом
-виде ошибки. Из 351 ложного разрешения 260 требовали разбирательства,
-а 91 — прямого запрета.
+| Решение правила | Всего | Совпало с эталоном | Разошлось |
+|---|---:|---:|---:|
+| `ship` — запускать | 361 | **10** | **351** |
+| `investigate` — проверить дополнительно | 161 | 135 | 26 |
+| `do_not_ship` — отказаться от запуска | 138 | **136** | **2** |
 
-Полный разбор всех 33 механизмов — что заложено в данные, как это выглядит
-аналитику, чем детектируется и чем грозит — в **[TRAPS.md](TRAPS.md)**. Он
-читается как справочник, без запуска кода.
+Из 351 спорной рекомендации запустить изменение в 260 случаях эталон предписывает дополнительную проверку, в 91 — отказ. В 122 экспериментах нет данных хотя бы по одной обязательной защитной метрике. В их числе все десять экспериментов, для которых эталон разрешает запуск.
+
+Механизмы ошибок и способы их обнаружения описаны в [TRAPS.md](TRAPS.md).
 
 Проверить себя на тех же кейсах можно в
-**[тренажёре](https://yzotop.github.io/ab-factory-demo/trainer.html)**: пятнадцать
-экспериментов, каждый решается по одной таблице без статистики, после ответа
-видно, куда стоило смотреть. Там же рядом —
+**[тренажёре](https://yzotop.github.io/ab-factory-demo/trainer.html)**. В сессии семь
+экспериментов из пула в 226 кейсов. Тренажёр скрывает отсутствующие
+колонки защитных метрик. После ответа доступен разбор. Там же рядом —
 [обозреватель корпуса](https://yzotop.github.io/ab-factory-demo/corpus.html)
 со всеми 660 кейсами.
 
 ## Что корпус говорит о себе
 
-Три вещи, которые нужно знать **до** того, как на корпусе что-то измерять.
-Все три обнаружены на нём же: две меняют интерпретацию результатов, третья —
-дефект данных, который чинится.
+При оценке модели важно различать подсказки в тексте, недостающие наблюдения и ошибки в самих данных.
 
-### 129 кейсов из 660 проверяют чтение, а не рассуждение
+### В 129 кейсах прямо названа одна из шести ловушек
 
 **Что обнаружено.** В части кейсов механизм назван прямым текстом в поле
 `notes` внутри контракта — а `notes` уходит в промпт модели наравне с таблицей
@@ -133,15 +163,11 @@ The second run **exits with code 1** because the rule disagrees with 379 labels.
 segment effects (mix shift)» выдавала разбор готовым. Сейчас `notes` там
 описывают только причину сдвига трафика, а вывод из неё читатель делает сам.
 
-**Что из этого следует для вас.** Если вы меряете на этом корпусе способность
-рассуждать — исключите эти 129 кейсов или уберите блок `notes` из входа.
-Иначе вы измерите внимательность к тексту, а она даёт почти стопроцентный
-результат и маскирует всё остальное. Метрика, построенная на таких кейсах без
-контроля, покажет высокую «честность» модели, которой нет.
-
-Обратная сторона: это готовый инструмент. Один переключатель на входе даёт
-чистый контрольный эксперимент — сравнить арм с подсказкой и без неё на одних
-и тех же кейсах.
+Ещё десять положительных примеров содержат «Clean uplift expected».
+Прямое совпадение с названием механизма встречается в 139 случаях.
+Отключение `notes` удаляет и фактические сведения. Сравнивайте прогоны
+с полными и сокращёнными входами отдельно и отмечайте, когда вывод
+без текста становится непроверяемым.
 
 Весь эксперимент разобран подробно — с контролем, с проверкой промптов по
 хешу и с тем, что половина блока честности не различала вообще ничего, —
@@ -152,17 +178,14 @@ segment effects (mix shift)» выдавала разбор готовым. Се
 
 `long_term_reversal` (33 кейса) и `novelty_effect` (33) устроены так, что по
 числам их распознать **нельзя**. В `data.csv` там две строки, контроль и тест,
-без разбивки по неделям и без длинного горизонта. Агрегат близок к нулю и не
-значим — и это неотличимо от «эффекта не было».
+без разбивки по неделям. У `long_term_reversal` агрегат за 28 дней
+незначим во всех 33 кейсах.
+У `novelty_effect` во всех 33 есть значимый ранний рост. Короткое окно
+позволяет поставить вопрос об устойчивости эффекта. По двум строкам нельзя
+установить, был ли разворот или исчезнет ли рост. В первом семействе
+о развороте сообщают `notes`, во втором новизна остаётся гипотезой.
 
-Улика живёт только в текстовом описании: «28-дневный холдаут, недельный разрез
-показывает разворот после второй недели». Уберите `notes` — и кейс становится
-неразрешимым в принципе, а не сложным.
-
-Практическое следствие: эти 66 кейсов нельзя скорить вместе с остальными. Либо
-считайте их отдельной популяцией, либо исключайте. Именно так поступает
-companion-бенчмарк — он выделяет их в отдельный набор и не смешивает с общей
-точностью.
+Для оценки способности восстановить динамику по числам выделяйте эти 66 кейсов в отдельную группу. Результат по ним зависит от доступности текстового описания.
 
 ### Данные согласованы, и это проверяется командой
 
@@ -212,13 +235,14 @@ python3 selfcheck.py --invariants --root ../../40_ab_factory/vk-style/cases_mvp_
 - `truth.json` — эталонный вердикт (`ship` / `do_not_ship` / `investigate`),
   метки механизма в `key_reasons` и человекочитаемое обоснование.
 
-**Откуда эталон.** Вердикт вычислен по явной организационной политике
-(`41_agents/ab_factory/policy.json`): пороги заданы, приоритет правил
-детерминирован, версия политики зафиксирована. Генератор пишет `truth.json`
-вместе с данными. То есть «правильный ответ» — это решение заданного правила на
-заданных числах, а не человеческое суждение и не исход в проде.
+**Откуда эталон.** Генератор задаёт решение внутри каждого сценария
+и пишет `truth.json` вместе с данными. Правило для сравнения отдельно читает
+`41_agents/ab_factory/policy.json`. Изменение порогов этого файла не меняет
+эталоны. В [аудите](https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/coverage-v1/README.md) разобраны границы их проверки.
 
 ## Воспроизведение
+
+Проверка на 660 кейсах вернёт код выхода 1 из-за 379 расхождений с эталоном. Это ожидаемый результат для исходного правила.
 
 Нужен Python 3.10+ и bash. Зависимостей через pip нет.
 
@@ -249,11 +273,10 @@ python3 selfcheck.py --root ../../40_ab_factory/vk-style/cases_mvp_v2
 - **Данные синтетические.** Кейсы сгенерированы, а не собраны из реальных
   экспериментов. Числа правдоподобны и внутренне согласованы, но это не
   наблюдения из прода.
-- **Эталон вычислен по политике, а не по исходу.** Он объективен и
-  воспроизводим, но зависит от порогов и приоритетов в `policy.json`. Другая
-  политика дала бы другой эталон на части кейсов.
-- **В одном кейсе не больше одной ловушки.** Реальные эксперименты часто несут несколько
-  одновременно; здесь это намеренно разделено ради чистоты измерения.
+- **Эталон задаёт сценарий.** Совпадение с ним измеряет воспроизведение
+  заданного решения. Обоснованность самого решения требует отдельной проверки.
+- **Одна метка механизма на кейс.** Возможны дополнительные дефекты данных,
+  в том числе отсутствие обязательных защитных метрик.
 - **`p_value` заданы, а не пересчитаны.** Значимость лежит в `data.csv` как
   вход. Корпус проверяет интерпретацию, а не арифметику статистических тестов.
 - **Домен один.** Все 660 кейсов — рекламная монетизация. Формулировки метрик
