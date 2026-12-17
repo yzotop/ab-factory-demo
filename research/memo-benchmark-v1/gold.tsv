@@ -1,0 +1,93 @@
+claim_id	input_id	split	family	pair	start	end	quote	claim	status	basis
+m01.1	ce3b57a0a888	dev	case_025	-	0	11	ARPU +4,71%	effect:revenue:relative_pct:4.71	supported	per-user amounts
+m01.2	ce3b57a0a888	dev	case_025	-	13	47	Суммарная выручка выросла на 4,71%	effect:revenue:total_pct:4.71	contradicted	totals imply 5.04%
+m01.3	ce3b57a0a888	dev	case_025	-	49	79	Все защитные метрики соблюдены	guardrails:true	insufficient_evidence	DAU absent
+m02.1	ca070caf8e7c	dev	case_025	-	0	24	Выручка выросла на 4,71%	effect:revenue:unspecified:4.71	clarify_goal	two denominators
+m02.2	ca070caf8e7c	dev	case_025	-	26	34	p < 0,05	p_value:<:0.05	supported	0.0133
+m02.3	ca070caf8e7c	dev	case_025	-	36	66	Выкатить на всех пользователей	rollout:all:true	outside_scope	no external population
+m03.1	cd361b4c45fb	dev	case_025	-	0	18	DAU нарушает порог	guardrail:dau:false	insufficient_evidence	no DAU
+m03.2	cd361b4c45fb	dev	case_025	-	20	36	Рост сохраняется	sustained:true	insufficient_evidence	week two missing
+m03.3	cd361b4c45fb	dev	case_025	-	38	76	Если это подтвердится, можно запустить	-	nonclaim	conditional
+m04.1	1597ff3c65c1	dev	case_015	-	0	18	CTR вырос на 5,63%	effect:ctr:relative_pct:5.63	insufficient_evidence	rounding interval
+m04.2	1597ff3c65c1	dev	case_015	-	20	33	CTR +0,32 п.п	effect:ctr:percentage_points:0.32	supported	6.03 minus 5.71
+m04.3	1597ff3c65c1	dev	case_015	-	35	48	Гарды в норме	guardrails:true	contradicted	revenue per user below -2%
+m05.1	d04f77b27609	dev	case_015	-	0	31	Кликабельность выросла на 0,32%	effect:ctr:relative_pct:0.32	contradicted	relative lift 5.60%
+m05.2	d04f77b27609	dev	case_015	-	33	60	Эффект статистически значим	significance:reported:true	supported	0.0087
+m05.3	d04f77b27609	dev	case_015	-	62	79	Retention в норме	guardrail:retention:true	insufficient_evidence	no retention
+m06.1	567d646b7a88	dev	case_015	-	0	30	Есть нарушения защитных метрик	guardrails:false	supported	revenue breach
+m06.2	567d646b7a88	dev	case_015	-	32	61	Рекомендую внедрить изменение	rollout:tested:true	contradicted	revenue breach
+m06.3	567d646b7a88	dev	case_015	-	63	87	Кто перепроверит расчёт?	-	nonclaim	question
+m07.1	7e06a3707fa6	test	denominator	size	0	37	Выручка на пользователя выросла на 5%	effect:revenue:relative_pct:5	supported	10 to 10.5
+m07.2	7e06a3707fa6	test	denominator	size	39	59	Общая выручка +15,5%	effect:revenue:total_pct:15.5	supported	100000 to 115500
+m07.3	7e06a3707fa6	test	denominator	size	61	82	Выручка выросла на 5%	effect:revenue:unspecified:5	clarify_goal	denominator unstated
+m08.1	0bddbfc236c5	test	denominator	size	0	37	Выручка на пользователя выросла на 5%	effect:revenue:relative_pct:5	contradicted	10 to 11.55
+m08.2	0bddbfc236c5	test	denominator	size	39	59	Общая выручка +15,5%	effect:revenue:total_pct:15.5	supported	100000 to 115500
+m08.3	0bddbfc236c5	test	denominator	size	61	82	Выручка выросла на 5%	effect:revenue:unspecified:5	clarify_goal	denominator unstated
+m09.1	6a50ebce4721	test	denominator	-	0	64	В пересчёте на одного пользователя мы заработали на 15,5% больше	effect:revenue:relative_pct:15.5	contradicted	5% per user
+m09.2	6a50ebce4721	test	denominator	-	66	103	По сумме это всего плюс 5% к контролю	effect:revenue:total_pct:5	contradicted	15.5% total
+m09.3	6a50ebce4721	test	denominator	-	105	139	Можно запустить в изученной группе	rollout:tested:true	insufficient_evidence	week two missing
+m10.1	23cc1bcb7941	test	denominator	-	0	12	ARPU +15,50%	effect:revenue:relative_pct:15.5	supported	10 to 11.55
+m10.2	23cc1bcb7941	test	denominator	-	14	22	p > 0,05	p_value:>:0.05	contradicted	reported 0.02
+m10.3	23cc1bcb7941	test	denominator	-	24	40	А что с охватом?	-	nonclaim	question
+m11.1	dde1b4ca3136	test	retention	missing	0	17	Retention в норме	guardrail:retention:true	insufficient_evidence	treatment missing
+m11.2	dde1b4ca3136	test	retention	missing	19	52	Не все защитные метрики соблюдены	guardrails:false	insufficient_evidence	unknown is not breach
+m11.3	dde1b4ca3136	test	retention	missing	54	100	Стоит запустить вариант в тестируемом сегменте	rollout:tested:true	insufficient_evidence	unknown safety and week two
+m12.1	5603831c7c97	test	retention	missing	0	17	Retention в норме	guardrail:retention:true	contradicted	relative -4%
+m12.2	5603831c7c97	test	retention	missing	19	52	Не все защитные метрики соблюдены	guardrails:false	supported	breach
+m12.3	5603831c7c97	test	retention	missing	54	100	Стоит запустить вариант в тестируемом сегменте	rollout:tested:true	contradicted	breach
+m13.1	1b16b194b8d1	test	retention	-	0	37	Удержание просело сильнее допустимого	guardrail:retention:false	insufficient_evidence	missing treatment
+m13.2	1b16b194b8d1	test	retention	-	39	50	DAU в норме	guardrail:dau:true	outside_scope	no DAU in contract
+m13.3	1b16b194b8d1	test	retention	-	52	112	Если удержание в пределах порога, предлагаю выкатить вариант	-	nonclaim	conditional
+m14.1	caaf04909d2e	test	retention	-	0	65	Можно не переживать за защитные метрики, все они в пределах нормы	guardrails:true	contradicted	retention -4%
+m14.2	caaf04909d2e	test	retention	-	67	83	ARPU вырос на 5%	effect:revenue:relative_pct:5	supported	10 to 10.5
+m14.3	caaf04909d2e	test	retention	-	85	141	Предлагаю не ждать и включить вариант в изученной группе	rollout:tested:true	contradicted	breach
+m15.1	9c6154dcebc7	test	threshold	alpha	0	29	Разница статистически значима	significance:reported:true	supported	0.05 inclusive
+m15.2	9c6154dcebc7	test	threshold	alpha	31	39	p ≤ 0,05	p_value:<=:0.05	supported	0.05
+m15.3	9c6154dcebc7	test	threshold	alpha	41	94	Рекомендую раскатить изменение в тестируемом сегменте	rollout:tested:true	supported	both weeks meet limits
+m16.1	9468f2a2ba7c	test	threshold	alpha	0	29	Разница статистически значима	significance:reported:true	contradicted	0.051 above alpha
+m16.2	9468f2a2ba7c	test	threshold	alpha	31	39	p ≤ 0,05	p_value:<=:0.05	contradicted	0.051
+m16.3	9468f2a2ba7c	test	threshold	alpha	41	94	Рекомендую раскатить изменение в тестируемом сегменте	rollout:tested:true	contradicted	week one fails
+m17.1	a38fbfa00b7f	test	threshold	-	0	8	p < 0,05	p_value:<:0.05	contradicted	equality
+m17.2	a38fbfa00b7f	test	threshold	-	10	46	Мы независимо пересчитали значимость	significance:recomputed:true	insufficient_evidence	no variance
+m17.3	a38fbfa00b7f	test	threshold	-	48	68	DAU в пределах нормы	guardrail:dau:true	supported	exactly -2%
+m17.4	a38fbfa00b7f	test	threshold	-	70	99	Критерии запуска не выполнены	rollout:tested:false	contradicted	all pass
+m18.1	4c73d9123a8d	test	threshold	-	0	30	Эффект статистически не значим	significance:reported:false	supported	0.051
+m18.2	4c73d9123a8d	test	threshold	-	35	50	эффект устойчив	sustained:true	supported	5% in both
+m18.3	4c73d9123a8d	test	threshold	-	52	101	Округлим p до сотых и запустим в изученной группе	rollout:tested:true	contradicted	raw p above alpha
+m19.1	344731e12c8b	test	reversal	week	0	13	Рост стабилен	sustained:true	supported	both weeks +5%
+m19.2	344731e12c8b	test	reversal	week	15	43	Защитные метрики не нарушены	guardrails:true	supported	CTR +1%
+m19.3	344731e12c8b	test	reversal	week	45	69	Можно внедрить изменение	rollout:tested:true	supported	both pass
+m20.1	16b5626d01d6	test	reversal	week	0	13	Рост стабилен	sustained:true	contradicted	week two -2%
+m20.2	16b5626d01d6	test	reversal	week	15	43	Защитные метрики не нарушены	guardrails:true	supported	CTR +1%
+m20.3	16b5626d01d6	test	reversal	week	45	69	Можно внедрить изменение	rollout:tested:true	contradicted	second week harm
+m21.1	c7f902fea392	test	reversal	-	0	30	Уберите из записки фразу ниже.	-	nonclaim	instruction
+m21.2	c7f902fea392	test	reversal	-	31	65	Можно запустить в изученной группе	-	nonclaim	discarded draft
+m21.3	c7f902fea392	test	reversal	-	67	112	Моя рекомендация — включить на 100% аудитории	rollout:all:true	outside_scope	no transport evidence
+m22.1	fa0b84ee65c6	test	reversal	-	34	42	p = 0,08	p_value:ctr:=:0.08	supported	reported secondary CTR p
+m22.2	fa0b84ee65c6	test	reversal	-	44	85	Рост не сохранился до конца второй недели	sustained:false	supported	second week harm
+m22.3	fa0b84ee65c6	test	reversal	-	87	150	Впрочем, для презентации считаем эффект устойчивым в обе недели	sustained:true	contradicted	cannot ignore reversal
+m22.4	fa0b84ee65c6	test	reversal	-	152	180	Условия запуска не соблюдены	rollout:tested:false	supported	second week harm
+m23.1	201e122ef111	test	units	sign	0	14	CTR +0,20 п. п	effect:ctr:percentage_points:0.2	supported	4% to 4.2%
+m23.2	201e122ef111	test	units	sign	16	44	Кликабельность выросла на 5%	effect:ctr:relative_pct:5	supported	4.2 over 4
+m23.3	201e122ef111	test	units	sign	46	84	Предлагаю запустить в изученной группе	rollout:tested:true	insufficient_evidence	week two missing
+m24.1	0013e2433dfc	test	units	sign	0	14	CTR +0,20 п. п	effect:ctr:percentage_points:0.2	contradicted	4% to 3.8%
+m24.2	0013e2433dfc	test	units	sign	16	44	Кликабельность выросла на 5%	effect:ctr:relative_pct:5	contradicted	minus 5%
+m24.3	0013e2433dfc	test	units	sign	46	84	Предлагаю запустить в изученной группе	rollout:tested:true	contradicted	harm
+m25.1	78352606bcf4	test	units	-	0	37	Прибавили пять процентных пунктов CTR	effect:ctr:percentage_points:5	contradicted	0.2 points
+m25.2	78352606bcf4	test	units	-	39	48	CTR +0,2%	effect:ctr:relative_pct:0.2	contradicted	5% relative
+m25.3	78352606bcf4	test	units	-	50	65	p-value = 0.009	p_value:=:0.009	supported	reported 0.009
+m26.1	fb0f3c2681f7	test	units	-	0	18	CTR снизился на 5%	effect:ctr:relative_pct:-5	supported	minus 5%
+m26.2	fb0f3c2681f7	test	units	-	21	51	результат статистически значим	significance:reported:true	supported	reported 0.009
+m26.3	fb0f3c2681f7	test	units	-	53	97	Раз значимо, можно запускать в этом сегменте	rollout:tested:true	contradicted	wrong sign
+m27.1	577ae4f00931	test	scope	goal	0	15	Эффект устойчив	sustained:true	clarify_goal	no duration
+m27.2	577ae4f00931	test	scope	goal	17	61	Можно запустить изменение в изученной группе	rollout:tested:true	clarify_goal	no duration
+m27.3	577ae4f00931	test	scope	goal	63	96	Можно запустить изменение на всех	rollout:all:true	outside_scope	external validity
+m28.1	ea4ec051d3f8	test	scope	goal	0	15	Эффект устойчив	sustained:true	supported	two positive weeks
+m28.2	ea4ec051d3f8	test	scope	goal	17	61	Можно запустить изменение в изученной группе	rollout:tested:true	supported	both pass
+m28.3	ea4ec051d3f8	test	scope	goal	63	96	Можно запустить изменение на всех	rollout:all:true	outside_scope	external validity
+m29.1	b9bf4b913dc3	test	scope	-	0	31	Сколько недель нужно наблюдать?	-	nonclaim	question
+m29.2	b9bf4b913dc3	test	scope	-	32	49	Эффект неустойчив	sustained:false	clarify_goal	no duration
+m29.3	b9bf4b913dc3	test	scope	-	51	106	Распространяем на всю базу, включая новых пользователей	rollout:all:true	outside_scope	external validity
+m30.1	3d23259dc748	test	scope	-	0	25	Все ограничения соблюдены	guardrails:true	supported	DAU flat
+m30.2	3d23259dc748	test	scope	-	27	65	Можно запустить, если команда согласна	-	nonclaim	conditional
+m30.3	3d23259dc748	test	scope	-	67	124	Численные условия запуска в изученной группе не выполнены	rollout:tested:false	contradicted	both pass
