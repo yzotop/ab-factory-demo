@@ -40,7 +40,11 @@ python3 -m reviewer serve
 
 Open http://127.0.0.1:8765/ locally. The interface uses a limited rule-based parser. Unrecognized clauses remain visible for manual review. [Inspect the sample report](research/memo-v1/example.json).
 
-## How often does the reviewer miss an error?
+## Does the recommendation belong to the author?
+
+The [context-aware reader](research/context-v1/README.md) checks draft instructions, corrections and metric references. It resolved the two attribution errors below. The original benchmark remains reproducible with its legacy reader. Compare both paths with `python3 -m memo_benchmark.context_eval verify`.
+
+## How often does the original reviewer miss an error?
 
 On [24 synthetic test memos](research/memo-benchmark-v1/README.md) the reader extracted and checked 53 of 68 claims. It missed 9 of 24 incorrect claims. One false alarm came from checking a CTR p-value against revenue. The test includes six paired scenarios and separate development examples.
 

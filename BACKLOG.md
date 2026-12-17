@@ -7,9 +7,9 @@
 
 ---
 
-## Preserve context across clauses and evaluate on new memos
+## Reduce missed contradictions on independently authored memos
 
-[Memo Benchmark v1](research/memo-benchmark-v1/README.md) exposed a discarded launch recommendation treated as live (m21.2) and a secondary p-value attributed to the primary metric (m22.1). Keep the published pilot for regression. Add a development set for reported speech, corrections, cross-line metric references and conditional launches. Record scope or ask for clarification before scoring a number. Check a new, independently annotated family split for false alerts, missed errors, abstention and spurious endorsements. Keep the v1 evidence and scores unchanged.
+The [context comparison](research/context-v1/README.md) resolved two attribution failures. Both readers missed 9 of 24 incorrect assertions. Collect new experiment families with expert annotation before expanding coverage. Include numeric paraphrases, conditional launches, quoted advice and multi-sentence corrections. Track missed contradictions alongside false alarms and unsupported endorsements. Preserve the v1 and context regression fixtures.
 
 ---
 

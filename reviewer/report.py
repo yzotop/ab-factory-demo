@@ -8,6 +8,7 @@ from evidence.reviewer import (CLARIFY, CONTRADICTED, INSUFFICIENT, OUTSIDE, SUP
                                assess, effect, period_facts, primary_change, valid_window)
 from integrity_v2.review import number
 from .extract import extract
+from .context import contextual_extract, rollout_source_ok
 
 LABELS = {SUPPORTED: "Подтверждено", CONTRADICTED: "Противоречит данным",
           CLARIFY: "Нужно уточнение", OUTSIDE: "За границами эксперимента",
@@ -110,6 +111,14 @@ def check_fragment(claim, packet, facts, results, duration):
         refs = results["significance"]["evidence"]
         if claim.get("basis") == "recomputed":
             return conclusion(INSUFFICIENT, "Для независимой проверки нужны данные о дисперсии.", refs)
+        secondary = claim.get("metric", metric) != metric
+        if secondary:
+            metric = claim["metric"]
+            refs = ["/contract/guardrails", *facts["refs"]]
+            if metric not in facts["result"]["guardrails"]:
+                return conclusion(OUTSIDE, "Метрика не указана в контракте.", refs)
+            if kind == "significance":
+                return conclusion(INSUFFICIENT, "Для защитной метрики нужен отдельный критерий значимости.", refs)
         raw = facts["treatment"].get(metric + "_p_value")
         try:
             p = number(raw)
@@ -117,7 +126,8 @@ def check_fragment(claim, packet, facts, results, duration):
                 raise ValueError
         except ValueError:
             return conclusion(INSUFFICIENT, "Нет корректного p-значения.", refs)
-        reason = f"По основной метрике ({metric_name(metric)}) p = {raw}".replace(".", ",")
+        role = "защитной" if secondary else "основной"
+        reason = f"По {role} метрике ({metric_name(metric)}) p = {raw}".replace(".", ",")
         if kind == "p_value":
             agrees = OPS[claim["operator"]](p, number(claim["value"]))
             return conclusion(SUPPORTED if agrees else CONTRADICTED, reason + ".", refs)
@@ -242,8 +252,8 @@ def rewrite(packet, verified, facts, series):
     return " ".join(text), " ".join(steps)
 
 
-def review_text(packet, text, variant=None):
-    fragments = extract(text)
+def review_text(packet, text, variant=None, *, legacy=False):
+    fragments = extract(text) if legacy else contextual_extract(text, packet["contract"]["primary_metric"]["name"])
     treatments = [v for v in packet["contract"]["variants"] if v != "control"]
     if not variant:
         if len(treatments) != 1:
@@ -257,7 +267,13 @@ def review_text(packet, text, variant=None):
     if series:
         duration += " " + series
     for item in fragments:
-        item.update(check_fragment(item["claim"], packet, facts, results, duration))
+        claim = item["claim"]
+        if not legacy and claim and claim["kind"] == "rollout" and not rollout_source_ok(text, item):
+            item.update(claim=None, context_reason="Проверьте авторство, условия и аудиторию рекомендации.")
+        if "context_reason" in item:
+            item.update(conclusion("unparsed", item["context_reason"]))
+        else:
+            item.update(check_fragment(claim, packet, facts, results, duration))
     revised, next_step = rewrite(packet, verified, facts, series)
     return dict(version=1, packet_sha256=verified["packet_sha256"],
                 text_sha256=hashlib.sha256(text.encode()).hexdigest(), variant=variant,

@@ -1,0 +1,191 @@
+{
+  "baseline": {
+    "dev": {
+      "count": 16,
+      "rate": 1.0,
+      "total": 16
+    },
+    "errors": [
+      "m09.1",
+      "m09.2",
+      "m13.1",
+      "m14.1",
+      "m14.3",
+      "m18.2",
+      "m18.3",
+      "m21.2",
+      "m21.3",
+      "m22.1",
+      "m22.2",
+      "m22.3",
+      "m25.1",
+      "m26.3",
+      "m29.3",
+      "m30.3"
+    ],
+    "probes": {
+      "01": false,
+      "02": false,
+      "03": false,
+      "04": false,
+      "05": false,
+      "06": false,
+      "07": false,
+      "08": false,
+      "09": true,
+      "10": false,
+      "11": false,
+      "12": false,
+      "13": true,
+      "14": false,
+      "15": false,
+      "16": false,
+      "17": false,
+      "18": true
+    },
+    "targets": {
+      "count": 3,
+      "rate": 0.1667,
+      "total": 18
+    },
+    "test": {
+      "end_to_end": {
+        "count": 53,
+        "rate": 0.7794,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 14,
+        "rate": 0.8235,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 1,
+        "rate": 0.037,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 9,
+        "rate": 0.375,
+        "total": 24
+      },
+      "paired_both_correct": {
+        "changed": {
+          "count": 14,
+          "rate": 1.0,
+          "total": 14
+        },
+        "invariant": {
+          "count": 4,
+          "rate": 1.0,
+          "total": 4
+        }
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 1,
+          "rate": 0.2,
+          "total": 5
+        },
+        "reject": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 5
+        }
+      }
+    }
+  },
+  "context": {
+    "dev": {
+      "count": 16,
+      "rate": 1.0,
+      "total": 16
+    },
+    "errors": [
+      "m09.1",
+      "m09.2",
+      "m13.1",
+      "m14.1",
+      "m14.3",
+      "m18.2",
+      "m18.3",
+      "m22.2",
+      "m22.3",
+      "m25.1",
+      "m26.3",
+      "m29.3",
+      "m30.3"
+    ],
+    "probes": {
+      "01": true,
+      "02": true,
+      "03": true,
+      "04": true,
+      "05": true,
+      "06": true,
+      "07": true,
+      "08": true,
+      "09": true,
+      "10": true,
+      "11": true,
+      "12": true,
+      "13": true,
+      "14": true,
+      "15": true,
+      "16": true,
+      "17": true,
+      "18": true
+    },
+    "targets": {
+      "count": 18,
+      "rate": 1.0,
+      "total": 18
+    },
+    "test": {
+      "end_to_end": {
+        "count": 55,
+        "rate": 0.8088,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 15,
+        "rate": 0.8824,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 9,
+        "rate": 0.375,
+        "total": 24
+      },
+      "paired_both_correct": {
+        "changed": {
+          "count": 14,
+          "rate": 1.0,
+          "total": 14
+        },
+        "invariant": {
+          "count": 4,
+          "rate": 1.0,
+          "total": 4
+        }
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 4
+        },
+        "reject": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 5
+        }
+      }
+    }
+  }
+}

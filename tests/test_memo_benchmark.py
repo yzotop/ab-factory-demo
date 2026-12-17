@@ -95,7 +95,7 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(len(list(predict(self.inputs))), 30)
         for call, entry in zip(model.call_args_list, self.inputs.values()):
             self.assertEqual(call.args, (entry["packet"], entry["text"]))
-            self.assertFalse(call.kwargs)
+            self.assertEqual(call.kwargs, {"legacy": True})
             self.assertNotIn("notes", entry["packet"]["contract"])
             self.assertLessEqual(set(entry["packet"]), {"contract", "rows", "required_periods", "followup"})
 

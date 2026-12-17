@@ -16,9 +16,9 @@ def key_for(claim):
     return ":".join([kind, *scope, str(claim["value"]).lower()])
 
 
-def predict(inputs):
+def predict(inputs, *, legacy=True):
     for entry in inputs.values():
-        report = review_text(entry["packet"], entry["text"])
+        report = review_text(entry["packet"], entry["text"], legacy=legacy)
         findings = [dict(start=f["start"], end=f["end"], claim=key_for(f["claim"]), status=f["status"])
                     for f in report["findings"]]
         yield compact(dict(id=entry["id"], findings=findings)) + "\n"
