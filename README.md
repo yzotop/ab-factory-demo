@@ -29,6 +29,17 @@ An always-`investigate` baseline agrees with 397/660 labels. In 122 cases at lea
 
 [Reproduce the coverage audit](research/coverage-v1/README.md) · [Reviewer design and four-week plan](research/coverage-v1/roadmap.md)
 
+## Can the rule distinguish missing evidence from a measured breach?
+
+[Benchmark Integrity v2](research/integrity-v2/README.md) adds a separate contract check with three guardrail states. In 63 of 122 incomplete cases another guardrail already breaches its limit. The other 59 require more evidence. Try the same experiment with DAU within bounds, missing and below the limit.
+
+```sh
+python3 -m integrity_v2 pair case_025 dau
+python3 -m integrity_v2 verify
+```
+
+The [262 paired comparisons](research/integrity-v2/summary.json) use synthetic interventions. The historical cases and decision rule remain available unchanged.
+
 ## Reproduce the result
 
 Run from the repository root with Python 3.10+ and the standard library. No API key is needed.
