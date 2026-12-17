@@ -2,12 +2,12 @@
 
 [Try a case](https://yzotop.github.io/ab-factory-demo/) · [Browse 660 experiments](https://yzotop.github.io/ab-factory-demo/corpus.html) · [Read the decision rule](41_agents/ab_factory/decision_agent.py) · [На русском](#корпус)
 
-Revenue is up **4.71%** with *p* = 0.0133. The guardrails pass. Would you roll out the new ad rotation?
+Revenue per user is up **4.71%** with reported *p* = 0.0133. CTR clears its threshold. The contract also requires DAU, which is missing from the table. Would you roll out the new ad rotation?
 
 <details>
 <summary>Compare your answer with the rule and the reference decision</summary>
 
-The rule says **ship**. The reference says **do not ship**. The [test ran for seven days](40_ab_factory/vk-style/cases_mvp_v2/case_025/contract.json). The initial lift could reflect novelty. The team needs a longer observation window to tell whether the gain lasts.
+The rule says **ship**. The reference says **do not ship**. The [test ran for seven days](40_ab_factory/vk-style/cases_mvp_v2/case_025/contract.json). The rule skips missing DAU. The reference flags possible novelty but records `guardrails_ok: true`. We cannot verify that flag. Request DAU for both arms and a longer time series before rollout.
 
 [Inspect the data](40_ab_factory/vk-style/cases_mvp_v2/case_025/data.csv) · [Read the rationale](40_ab_factory/vk-style/cases_mvp_v2/case_025/truth.json)
 
@@ -25,6 +25,10 @@ One deterministic rule matched all 100 introductory cases. On the broader set it
 
 All cases are synthetic. The reference labels encode a decision policy. These counts measure agreement with that policy. They tell us neither how an LLM would perform nor what would happen in production.
 
+An always-`investigate` baseline agrees with 397/660 labels. In 122 cases at least one contractual guardrail is absent from the CSV. These include **all ten** reference launches. Filtering to complete tables removes the entire positive class.
+
+[Reproduce the coverage audit](research/coverage-v1/README.md) · [Reviewer design and four-week plan](research/coverage-v1/roadmap.md)
+
 ## Reproduce the result
 
 Run from the repository root with Python 3.10+ and the standard library. No API key is needed.
@@ -36,7 +40,7 @@ python3 42_workflows/ab_factory/selfcheck.py --root 40_ab_factory/vk-style/cases
 
 The second run **exits with code 1** because the rule disagrees with 379 labels. Look for `case_025` in the output to find the example above. The [evaluation loop](42_workflows/ab_factory/selfcheck.py) compares each decision with its label. [See the policy thresholds](41_agents/ab_factory/policy.json).
 
-**Using the cases for AI evaluation?** In 129 cases the notes name the mechanism. Remove those hints or report the results separately. The Russian analysis below covers label construction and other limitations.
+**Using the cases for AI evaluation?** Six trap names occur in 129 notes. Ten more notes say “Clean uplift expected”. Report hint exposure separately. The Russian analysis below covers label construction and other limitations.
 
 [More engineering projects by Alex Davydov](https://davydov.my/engineering/)
 
@@ -81,9 +85,9 @@ The second run **exits with code 1** because the rule disagrees with 379 labels.
 читается как справочник, без запуска кода.
 
 Проверить себя на тех же кейсах можно в
-**[тренажёре](https://yzotop.github.io/ab-factory-demo/trainer.html)**: пятнадцать
-экспериментов, каждый решается по одной таблице без статистики, после ответа
-видно, куда стоило смотреть. Там же рядом —
+**[тренажёре](https://yzotop.github.io/ab-factory-demo/trainer.html)**. В сессии семь
+экспериментов из пула в 226 кейсов. Тренажёр скрывает отсутствующие
+колонки защитных метрик. После ответа доступен разбор. Там же рядом —
 [обозреватель корпуса](https://yzotop.github.io/ab-factory-demo/corpus.html)
 со всеми 660 кейсами.
 
@@ -93,7 +97,7 @@ The second run **exits with code 1** because the rule disagrees with 379 labels.
 Все три обнаружены на нём же: две меняют интерпретацию результатов, третья —
 дефект данных, который чинится.
 
-### 129 кейсов из 660 проверяют чтение, а не рассуждение
+### В 129 кейсах прямо названа одна из шести ловушек
 
 **Что обнаружено.** В части кейсов механизм назван прямым текстом в поле
 `notes` внутри контракта — а `notes` уходит в промпт модели наравне с таблицей
@@ -133,15 +137,11 @@ The second run **exits with code 1** because the rule disagrees with 379 labels.
 segment effects (mix shift)» выдавала разбор готовым. Сейчас `notes` там
 описывают только причину сдвига трафика, а вывод из неё читатель делает сам.
 
-**Что из этого следует для вас.** Если вы меряете на этом корпусе способность
-рассуждать — исключите эти 129 кейсов или уберите блок `notes` из входа.
-Иначе вы измерите внимательность к тексту, а она даёт почти стопроцентный
-результат и маскирует всё остальное. Метрика, построенная на таких кейсах без
-контроля, покажет высокую «честность» модели, которой нет.
-
-Обратная сторона: это готовый инструмент. Один переключатель на входе даёт
-чистый контрольный эксперимент — сравнить арм с подсказкой и без неё на одних
-и тех же кейсах.
+Ещё десять положительных примеров содержат «Clean uplift expected».
+Прямое совпадение с названием механизма встречается в 139 случаях.
+Отключение `notes` удаляет и фактические сведения. Сравнивайте прогоны
+с полными и сокращёнными входами отдельно и отмечайте, когда вывод
+без текста становится непроверяемым.
 
 Весь эксперимент разобран подробно — с контролем, с проверкой промптов по
 хешу и с тем, что половина блока честности не различала вообще ничего, —
@@ -152,12 +152,12 @@ segment effects (mix shift)» выдавала разбор готовым. Се
 
 `long_term_reversal` (33 кейса) и `novelty_effect` (33) устроены так, что по
 числам их распознать **нельзя**. В `data.csv` там две строки, контроль и тест,
-без разбивки по неделям и без длинного горизонта. Агрегат близок к нулю и не
-значим — и это неотличимо от «эффекта не было».
-
-Улика живёт только в текстовом описании: «28-дневный холдаут, недельный разрез
-показывает разворот после второй недели». Уберите `notes` — и кейс становится
-неразрешимым в принципе, а не сложным.
+без разбивки по неделям. У `long_term_reversal` агрегат за 28 дней
+незначим во всех 33 кейсах.
+У `novelty_effect` во всех 33 есть значимый ранний рост. Короткое окно
+позволяет поставить вопрос об устойчивости эффекта. По двум строкам нельзя
+установить, был ли разворот или исчезнет ли рост. В первом семействе
+о развороте сообщают `notes`, во втором новизна остаётся гипотезой.
 
 Практическое следствие: эти 66 кейсов нельзя скорить вместе с остальными. Либо
 считайте их отдельной популяцией, либо исключайте. Именно так поступает
@@ -212,11 +212,10 @@ python3 selfcheck.py --invariants --root ../../40_ab_factory/vk-style/cases_mvp_
 - `truth.json` — эталонный вердикт (`ship` / `do_not_ship` / `investigate`),
   метки механизма в `key_reasons` и человекочитаемое обоснование.
 
-**Откуда эталон.** Вердикт вычислен по явной организационной политике
-(`41_agents/ab_factory/policy.json`): пороги заданы, приоритет правил
-детерминирован, версия политики зафиксирована. Генератор пишет `truth.json`
-вместе с данными. То есть «правильный ответ» — это решение заданного правила на
-заданных числах, а не человеческое суждение и не исход в проде.
+**Откуда эталон.** Генератор задаёт решение внутри каждого сценария
+и пишет `truth.json` вместе с данными. Правило для сравнения отдельно читает
+`41_agents/ab_factory/policy.json`. Изменение порогов этого файла не меняет
+эталоны. В [аудите](research/coverage-v1/README.md) разобраны границы их проверки.
 
 ## Воспроизведение
 
@@ -249,11 +248,10 @@ python3 selfcheck.py --root ../../40_ab_factory/vk-style/cases_mvp_v2
 - **Данные синтетические.** Кейсы сгенерированы, а не собраны из реальных
   экспериментов. Числа правдоподобны и внутренне согласованы, но это не
   наблюдения из прода.
-- **Эталон вычислен по политике, а не по исходу.** Он объективен и
-  воспроизводим, но зависит от порогов и приоритетов в `policy.json`. Другая
-  политика дала бы другой эталон на части кейсов.
-- **В одном кейсе не больше одной ловушки.** Реальные эксперименты часто несут несколько
-  одновременно; здесь это намеренно разделено ради чистоты измерения.
+- **Эталон задаёт сценарий.** Совпадение с ним измеряет воспроизведение
+  заданного решения. Обоснованность самого решения требует отдельной проверки.
+- **Одна метка механизма на кейс.** Возможны дополнительные дефекты данных,
+  в том числе отсутствие обязательных защитных метрик.
 - **`p_value` заданы, а не пересчитаны.** Значимость лежит в `data.csv` как
   вход. Корпус проверяет интерпретацию, а не арифметику статистических тестов.
 - **Домен один.** Все 660 кейсов — рекламная монетизация. Формулировки метрик
