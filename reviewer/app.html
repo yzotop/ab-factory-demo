@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка записки · AB Factory</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> AB Factory</div>
+  <span class="divider">/</span><span>Experiment Reviewer</span>
+  <span class="local">Локальный режим</span>
+</div></header>
+<main class="wrap">
+  <h1>Проверка записки</h1>
+  <p class="lead">Сверьте выводы с данными A/B-теста перед встречей с командой.</p>
+  <div class="grid">
+    <div>
+      <form id="editor" class="card">
+        <div class="heading"><h2>Эксперимент</h2><button id="restore" type="button" class="link">Вернуть пример</button></div>
+        <div class="fields">
+          <label>Номер кейса<input id="case" type="number" min="1" max="660" required value="25"></label>
+          <label>Периодов для проверки<input id="periods" type="number" min="2" max="52" value="4" placeholder="Не задано"></label>
+        </div>
+        <label>Данные
+          <select id="scenario">
+            <option value="original">Исходный эксперимент</option>
+            <option value="complete">Добавлен DAU · −1%</option>
+            <option value="breach">Добавлен DAU · −3%</option>
+            <option value="four_periods">Рост во всех четырёх периодах</option>
+            <option value="reversal">Разворот на четвёртой неделе</option>
+          </select>
+        </label>
+        <p class="hint" id="context"></p>
+        <label>Записка аналитика
+          <textarea id="memo" rows="6" maxlength="16000" required>Выручка выросла на 4,71%. Результат статистически значим. Все защитные метрики соблюдены. Эффект устойчив. Рекомендую раскатить изменение на всю аудиторию.</textarea>
+        </label>
+        <button type="submit" class="action">Проверить записку <span aria-hidden="true">→</span></button>
+        <div role="status" id="notice"></div>
+      </form>
+      <div class="card revised output">
+        <div class="heading"><h2>Версия для встречи</h2><button id="copy" class="link" type="button">Скопировать</button></div>
+        <p id="revision"></p><h3>Следующий шаг</h3><p id="step"></p>
+        <small role="status" id="copy-status"></small>
+      </div>
+    </div>
+    <section class="card output" id="review" aria-label="Результат проверки">
+      <div class="heading"><h2>Разбор по фразам</h2><span id="counter"></span></div>
+      <div id="findings"></div>
+    </section>
+  </div>
+  <footer>Синтетические эксперименты · Проверка по правилам без LLM. По умолчанию анализируется исходный период. Нераспознанные фразы требуют ручной проверки.</footer>
+</main>
+</body>
+</html>

@@ -7,6 +7,12 @@
 
 ---
 
+## Evaluate memo extraction independently
+
+The [local reviewer](research/memo-v1/README.md) agrees with structured checks on templated probes. Its performance on independently phrased claims is unknown. Freeze a held-out set of Russian memos grouped by experiment family before tuning. Annotate the quote, metric, unit, polarity, population, evidence and expected status. Report missed claims, false alarms, justified abstentions and unsafe launch endorsements separately. Keep the same evidence packets for future extractor comparisons.
+
+---
+
 ## Переименовать каталог `vk-style`
 
 Корпус лежит в `40_ab_factory/vk-style/`, то есть имя реальной компании

@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "packet_sha256": "294cd87843d53a3edcc66e6e7eab3cf07628c9bd1c9c3d2917260278962c5949",
+  "text_sha256": "ee13a7214f963cfa10626294498bffb981a6e873860f24d4c0716104de52d7cf",
+  "variant": "test",
+  "counts": {
+    "clarify_goal": 1,
+    "supported": 1,
+    "insufficient_evidence": 2,
+    "outside_scope": 1
+  },
+  "findings": [
+    {
+      "start": 0,
+      "end": 24,
+      "quote": "Выручка выросла на 4,71%",
+      "claim": {
+        "kind": "effect",
+        "metric": "revenue",
+        "value": "4.71",
+        "unit": "unspecified"
+      },
+      "status": "clarify_goal",
+      "label": "Нужно уточнение",
+      "explanation": "Уточните, идёт ли речь о сумме или выручке на пользователя. Выручка на пользователя +4,71%. Суммарная выручка +5,04%.",
+      "evidence": [
+        "/contract/primary_metric",
+        "/rows/0",
+        "/rows/1"
+      ]
+    },
+    {
+      "start": 26,
+      "end": 56,
+      "quote": "Результат статистически значим",
+      "claim": {
+        "kind": "significance",
+        "basis": "reported",
+        "value": true
+      },
+      "status": "supported",
+      "label": "Подтверждено",
+      "explanation": "По основной метрике (Выручка на пользователя) p = 0,0133, α = 0,05. Проверено сравнение с порогом. Сам тест не пересчитывался.",
+      "evidence": [
+        "/contract/stats",
+        "/contract/primary_metric",
+        "/rows/0",
+        "/rows/1"
+      ]
+    },
+    {
+      "start": 58,
+      "end": 88,
+      "quote": "Все защитные метрики соблюдены",
+      "claim": {
+        "kind": "guardrails",
+        "value": true
+      },
+      "status": "insufficient_evidence",
+      "label": "Мало данных",
+      "explanation": "CTR — порог соблюдён (по таблице +2,01%, допустимо от -3,00%). Данных по DAU нет в обеих группах.",
+      "evidence": [
+        "/contract/guardrails",
+        "/rows/0",
+        "/rows/1"
+      ]
+    },
+    {
+      "start": 90,
+      "end": 105,
+      "quote": "Эффект устойчив",
+      "claim": {
+        "kind": "sustained",
+        "value": true
+      },
+      "status": "insufficient_evidence",
+      "label": "Мало данных",
+      "explanation": "Не хватает наблюдений для проверки устойчивости. Горизонт проверки — 4 × 7 дн.",
+      "evidence": [
+        "/contract/time",
+        "/contract/decision_framework",
+        "/contract/primary_metric",
+        "/rows/0",
+        "/rows/1",
+        "/required_periods"
+      ]
+    },
+    {
+      "start": 107,
+      "end": 154,
+      "quote": "Рекомендую раскатить изменение на всю аудиторию",
+      "claim": {
+        "kind": "rollout",
+        "population": "all",
+        "value": true
+      },
+      "status": "outside_scope",
+      "label": "За границами эксперимента",
+      "explanation": "Нет данных о переносимости результата на всю аудиторию.",
+      "evidence": [
+        "/contract/unit",
+        "/contract/variants"
+      ]
+    }
+  ],
+  "revised_memo": "За первую неделю выручка на пользователя выросла на 4,71% относительно контроля. По таблице p = 0,0133 при α = 0,05. CTR — порог соблюдён (по таблице +2,01%, допустимо от -3,00%). Данных по DAU нет в обеих группах. Устойчивость эффекта установить нельзя.",
+  "next_step": "Отложить решение о запуске. Запросить DAU по группам. Получить результаты ещё за три недели с разбивкой по неделям.",
+  "evidence_requests": [
+    "period 1 control/dau (missing_column)",
+    "period 1 test/dau (missing_column)",
+    "period 2 measurements",
+    "period 3 measurements",
+    "period 4 measurements"
+  ],
+  "rollout_check": {
+    "claim": {
+      "id": "rollout",
+      "kind": "rollout",
+      "value": true
+    },
+    "status": "insufficient_evidence",
+    "reason": "The numeric rollout rule has unresolved checks.",
+    "evidence": [
+      "/contract/time",
+      "/contract/decision_framework",
+      "/contract/primary_metric",
+      "/rows/0",
+      "/rows/1",
+      "/required_periods",
+      "/contract/guardrails",
+      "/contract/stats",
+      "/contract/unit"
+    ],
+    "missing": [
+      "period 1 control/dau (missing_column)",
+      "period 1 test/dau (missing_column)",
+      "period 2 measurements",
+      "period 3 measurements",
+      "period 4 measurements"
+    ]
+  },
+  "period_days": 7,
+  "required_periods": 4
+}

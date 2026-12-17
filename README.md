@@ -29,6 +29,17 @@ An always-`investigate` baseline agrees with 397/660 labels. In 122 cases at lea
 
 [Reproduce the coverage audit](research/coverage-v1/README.md) · [Reviewer design and four-week plan](research/coverage-v1/roadmap.md)
 
+## Check a Russian meeting memo locally
+
+[Experiment Reviewer](research/memo-v1/README.md) checks individual claims, shows supporting rows and drafts a revised note. Try changing “Выручка выросла на 4,71%” to “Выручка на пользователя выросла на 4,71%”. The distinction matters because total revenue rose 5.04%.
+
+```sh
+python3 -m reviewer demo
+python3 -m reviewer serve
+```
+
+Open http://127.0.0.1:8765/ locally. The interface uses a limited rule-based parser. Unrecognized clauses remain visible for manual review. [Inspect the sample report](research/memo-v1/example.json).
+
 ## Which claims can we verify?
 
 [Evidence sufficiency](research/evidence-v1/README.md) checks five structured claims against the original case and four hypothetical variants. Restoring DAU resolves the guardrail claim. To assess persistence, the reviewer also needs observations over the requested horizon.
