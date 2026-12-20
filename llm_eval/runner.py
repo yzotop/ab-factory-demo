@@ -31,6 +31,7 @@ def local(req, model):
         if not isinstance(raw, str):
             raise ValueError("missing model content")
         return dict(response=raw, usage=data.get("usage"), error=None,
+                    finish_reason=data["choices"][0].get("finish_reason"),
                     elapsed_ms=round(1000 * (time.monotonic() - start)))
     finally:
         conn.close()
