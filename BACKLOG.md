@@ -7,9 +7,9 @@
 
 ---
 
-## Run the first local model comparison
+## Isolate example copying and source binding
 
-The [evaluation pipeline](research/llm-eval-v1/README.md) currently has scripted responses only. Pin one local model and its serving configuration, validate JSON coverage and replay direct and tool-assisted proposals. Compare the controlled arm against the same tool-assisted responses. Report malformed proposals, referrals, latency, unsupported launches and missed contradictions. Keep new model artifacts separate from the synthetic fault snapshot.
+The [Qwen CPU pilot](research/qwen-pilot/README.md) produced 40 verbatim example copies in 60 calls. On fresh development memos, compare an example-free schema with the original prompt while holding the model and packet fixed. Test clause IDs as a separate change. Track rejected and missing responses and require coverage before interpreting launch safety. Preserve the original pilot unmodified.
 
 ---
 

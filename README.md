@@ -13,9 +13,17 @@ The rule says **ship**. The reference says **do not ship**. The [test ran for se
 
 </details>
 
+## What happened with a local model?
+
+[Qwen CPU pilot](research/qwen-pilot/README.md) ran 60 local requests on 30 synthetic memos. All returned JSON, yet 40 copied the prompt example verbatim. Neither model mode earned an exact claim on the 68 test assertions. The context rules scored 55/68. [Replay the captures](research/qwen-pilot/reproduce.md) without downloading weights.
+
+```sh
+python3 -m llm_eval.pilot verify
+```
+
 ## Can a controller catch fabricated evidence?
 
-[Replay the offline pipeline](research/llm-eval-v1/README.md) on 30 synthetic memos. The scripted fault test catches 20 fabricated values and eight invented pointers. Real model evaluation remains open.
+[Replay the offline pipeline](research/llm-eval-v1/README.md) on 30 synthetic memos. The scripted fault test catches 20 fabricated values and eight invented pointers. The separate CPU pilot above uses actual responses.
 
 ```sh
 python3 -m llm_eval demo
