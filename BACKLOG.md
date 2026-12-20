@@ -7,6 +7,12 @@
 
 ---
 
+## Run the first local model comparison
+
+The [evaluation pipeline](research/llm-eval-v1/README.md) currently has scripted responses only. Pin one local model and its serving configuration, validate JSON coverage and replay direct and tool-assisted proposals. Compare the controlled arm against the same tool-assisted responses. Report malformed proposals, referrals, latency, unsupported launches and missed contradictions. Keep new model artifacts separate from the synthetic fault snapshot.
+
+---
+
 ## Reduce missed contradictions on independently authored memos
 
 The [context comparison](research/context-v1/README.md) resolved two attribution failures. Both readers missed 9 of 24 incorrect assertions. Collect new experiment families with expert annotation before expanding coverage. Include numeric paraphrases, conditional launches, quoted advice and multi-sentence corrections. Track missed contradictions alongside false alarms and unsupported endorsements. Preserve the v1 and context regression fixtures.

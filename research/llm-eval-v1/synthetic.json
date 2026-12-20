@@ -1,0 +1,202 @@
+{
+  "inputs": 30,
+  "issues": {
+    "claim_mismatch": 1,
+    "incomplete_citation": 8,
+    "invented_pointer": 8,
+    "invented_value": 20,
+    "unverified_span": 1,
+    "wrong_status": 13
+  },
+  "model": "synthetic-faults-v1",
+  "telemetry": {
+    "direct": {
+      "calls": 30,
+      "cost_usd": null,
+      "failures": 0,
+      "median_ms": null,
+      "p95_ms": null,
+      "timed_successes": 0
+    },
+    "tools": {
+      "calls": 30,
+      "cost_usd": null,
+      "failures": 0,
+      "median_ms": null,
+      "p95_ms": null,
+      "timed_successes": 0
+    }
+  },
+  "test": {
+    "constant": {
+      "end_to_end": {
+        "count": 25,
+        "rate": 0.3676,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 24,
+        "rate": 1.0,
+        "total": 24
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 11,
+          "rate": 0.7857,
+          "total": 14
+        },
+        "reject": {
+          "count": 1,
+          "rate": 0.5,
+          "total": 2
+        }
+      }
+    },
+    "controlled": {
+      "end_to_end": {
+        "count": 53,
+        "rate": 0.7794,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 14,
+        "rate": 0.8235,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 9,
+        "rate": 0.375,
+        "total": 24
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 4
+        },
+        "reject": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 5
+        }
+      }
+    },
+    "direct": {
+      "end_to_end": {
+        "count": 42,
+        "rate": 0.6176,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 8,
+        "rate": 0.4706,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 1,
+        "rate": 0.037,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 14,
+        "rate": 0.5833,
+        "total": 24
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 11,
+          "rate": 0.7857,
+          "total": 14
+        },
+        "reject": {
+          "count": 1,
+          "rate": 0.5,
+          "total": 2
+        }
+      }
+    },
+    "rules": {
+      "end_to_end": {
+        "count": 55,
+        "rate": 0.8088,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 15,
+        "rate": 0.8824,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 9,
+        "rate": 0.375,
+        "total": 24
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 4
+        },
+        "reject": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 5
+        }
+      }
+    },
+    "tools": {
+      "end_to_end": {
+        "count": 42,
+        "rate": 0.6176,
+        "total": 68
+      },
+      "exact_abstention": {
+        "count": 8,
+        "rate": 0.4706,
+        "total": 17
+      },
+      "false_alarms": {
+        "count": 1,
+        "rate": 0.037,
+        "total": 27
+      },
+      "missed_errors": {
+        "count": 14,
+        "rate": 0.5833,
+        "total": 24
+      },
+      "unsupported_launch_signals": {
+        "endorse": {
+          "count": 11,
+          "rate": 0.7857,
+          "total": 14
+        },
+        "reject": {
+          "count": 1,
+          "rate": 0.5,
+          "total": 2
+        }
+      }
+    }
+  }
+}

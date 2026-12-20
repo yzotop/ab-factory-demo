@@ -13,6 +13,15 @@ The rule says **ship**. The reference says **do not ship**. The [test ran for se
 
 </details>
 
+## Can a controller catch fabricated evidence?
+
+[Replay the offline pipeline](research/llm-eval-v1/README.md) on 30 synthetic memos. The scripted fault test catches 20 fabricated values and eight invented pointers. Real model evaluation remains open.
+
+```sh
+python3 -m llm_eval demo
+python3 -m llm_eval verify
+```
+
 ## What the rule missed
 
 One deterministic rule matched all 100 introductory cases. On the broader set it matched **281 of 660** reference decisions. The most useful breakdown is what happened when the rule recommended a rollout.
